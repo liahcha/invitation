@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import type { PersonData, WeddingData } from '../schema/wedding.schema';
 import { hasValue } from '../schema/wedding.schema';
-import { formatParentName, telHref } from '../lib/format';
-import { copyText } from '../lib/clipboard';
-import { useToast } from '../hooks/useToast';
+import { formatParentName, smsHref, telHref } from '../lib/format';
 import { Section } from '../components/Section';
 import { Button } from '../components/Button';
 import styles from './Invitation.module.css';
@@ -36,7 +34,6 @@ interface ContactEntry {
   label: string;
   name: string;
   phone: string;
-  kakaoUrl?: string | null;
 }
 
 function collectSideContacts(person: PersonData, selfRole: string): ContactEntry[] {
@@ -46,7 +43,6 @@ function collectSideContacts(person: PersonData, selfRole: string): ContactEntry
       label: selfRole,
       name: hasValue(person.name) ? person.name : selfRole,
       phone: person.phone,
-      kakaoUrl: person.kakaoUrl,
     });
   }
   if (hasValue(person.father.phone) && !person.father.deceased) {
@@ -54,7 +50,6 @@ function collectSideContacts(person: PersonData, selfRole: string): ContactEntry
       label: '아버지',
       name: hasValue(person.father.name) ? person.father.name : '혼주',
       phone: person.father.phone,
-      kakaoUrl: person.father.kakaoUrl,
     });
   }
   if (hasValue(person.mother.phone) && !person.mother.deceased) {
@@ -62,33 +57,13 @@ function collectSideContacts(person: PersonData, selfRole: string): ContactEntry
       label: '어머니',
       name: hasValue(person.mother.name) ? person.mother.name : '혼주',
       phone: person.mother.phone,
-      kakaoUrl: person.mother.kakaoUrl,
     });
   }
   return list;
 }
 
 export function Invitation({ data, showParents, showContacts }: InvitationProps) {
-  const { showToast } = useToast();
   const [contactOpen, setContactOpen] = useState(false);
-
-  const handleOpenKakaoContact = async (c: ContactEntry) => {
-    if (hasValue(c.kakaoUrl)) {
-      window.open(c.kakaoUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    await copyText(c.phone);
-    const isMobile =
-      typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isMobile) {
-      showToast(`${c.label} ${c.name}님 번호가 복사되었습니다. 카카오톡을 엽니다.`);
-      window.setTimeout(() => {
-        window.location.href = 'kakaotalk://';
-      }, 250);
-    } else {
-      showToast(`${c.label} ${c.name}님 번호(${c.phone})를 복사했습니다. 카카오톡에서 연락해 주세요.`);
-    }
-  };
 
   const groomContacts = collectSideContacts(data.couple.groom, '신랑');
   const brideContacts = collectSideContacts(data.couple.bride, '신부');
@@ -194,14 +169,13 @@ export function Invitation({ data, showParents, showContacts }: InvitationProps)
                       >
                         전화
                       </a>
-                      <button
-                        type="button"
-                        className={styles.kakaoBtn}
-                        onClick={() => void handleOpenKakaoContact(c)}
-                        aria-label={`${c.label} ${c.name} 카카오톡 열기`}
+                      <a
+                        href={smsHref(c.phone)}
+                        className={styles.iconBtn}
+                        aria-label={`${c.label} ${c.name} 문자 보내기`}
                       >
-                        카카오톡
-                      </button>
+                        문자
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -225,14 +199,13 @@ export function Invitation({ data, showParents, showContacts }: InvitationProps)
                       >
                         전화
                       </a>
-                      <button
-                        type="button"
-                        className={styles.kakaoBtn}
-                        onClick={() => void handleOpenKakaoContact(c)}
-                        aria-label={`${c.label} ${c.name} 카카오톡 열기`}
+                      <a
+                        href={smsHref(c.phone)}
+                        className={styles.iconBtn}
+                        aria-label={`${c.label} ${c.name} 문자 보내기`}
                       >
-                        카카오톡
-                      </button>
+                        문자
+                      </a>
                     </div>
                   </div>
                 ))}

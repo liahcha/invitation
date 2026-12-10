@@ -165,7 +165,7 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     fetchSpy.mockRestore();
   });
 
-  it('연락하기 모달에 문자 대신 전화와 카카오톡 버튼이 신랑·신부 번호로 표시되고 구글캘린더는 1시간(3~4시)으로 설정된다', async () => {
+  it('연락하기 모달에 전화와 문자 버튼이 신랑·신부 번호로 표시되고 구글캘린더는 1시간(3~4시)으로 설정된다', async () => {
     const user = userEvent.setup();
     render(
       <ToastProvider>
@@ -178,12 +178,12 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     const gcalLink = screen.getByRole('link', { name: '구글 캘린더 추가' });
     expect(gcalLink.getAttribute('href')).toContain('20270313T060000Z%2F20270313T070000Z');
 
-    // 연락하기 모달 확인
+    // 연락하기 모달 확인 (전화 / 문자)
     await user.click(screen.getByRole('button', { name: /연락하기/ }));
     expect(screen.getByRole('link', { name: '신랑 이태욱 전화 걸기' })).toHaveAttribute('href', 'tel:01047169459');
+    expect(screen.getByRole('link', { name: '신랑 이태욱 문자 보내기' })).toHaveAttribute('href', 'sms:01047169459');
     expect(screen.getByRole('link', { name: '신부 차승준 전화 걸기' })).toHaveAttribute('href', 'tel:01047160800');
-    expect(screen.getAllByRole('button', { name: /카카오톡 열기/ }).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('link', { name: /문자 보내기/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '신부 차승준 문자 보내기' })).toHaveAttribute('href', 'sms:01047160800');
   });
 
   it('Google Drive 보관용 단일 HTML 아카이브가 XSS를 이스케이프하고 Wedding Invitation 폴더명을 포함한다', () => {
