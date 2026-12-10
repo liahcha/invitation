@@ -5,9 +5,9 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wedding-20270313T060000Z@invitation
-DTSTAMP:20261210T060708Z
+DTSTAMP:20261210T062414Z
 DTSTART:20270313T060000Z
-DTEND:20270313T080000Z
+DTEND:20270313T070000Z
 SUMMARY:이태욱 ♥ 차승준 결혼합니다
 LOCATION:남산한남웨딩가든 야외 정원 웨딩홀 서울특별시 용산구 소월로 323 (이태원동)
 DESCRIPTION:이태욱 ♥ 차승준 결혼합니다\n남산한남웨딩가든 야외 정원 웨딩홀 서울특별시 용산구 소월로 323 (이태원동)\nhttps://liahcha.github.io/invitation/

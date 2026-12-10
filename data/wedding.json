@@ -10,25 +10,25 @@
       "name": "이태욱",
       "nameEn": "TAEWOOK LEE",
       "order": "차남",
-      "phone": "010-2027-0313",
+      "phone": "010-4716-9459",
       "bio": "따뜻한 커피와 산책을 좋아하는 다정한 신랑",
-      "father": { "name": "이ㅁㅁ", "phone": "010-1000-0001", "deceased": false },
-      "mother": { "name": "ㅁㅁㅁ", "phone": "010-1000-0002", "deceased": false }
+      "father": { "name": "이ㅁㅁ", "phone": "010-4716-9459", "deceased": false },
+      "mother": { "name": "ㅁㅁㅁ", "phone": "010-4716-9459", "deceased": false }
     },
     "bride": {
       "name": "차승준",
       "nameEn": "SEUNGJUN CHA",
       "order": "차녀",
-      "phone": "010-2027-3130",
+      "phone": "010-4716-0800",
       "bio": "계절의 순간을 사진으로 담는 밝은 신부",
-      "father": { "name": "차한복", "phone": "010-2000-0001", "deceased": false },
-      "mother": { "name": "강영숙", "phone": "010-2000-0002", "deceased": false }
+      "father": { "name": "차한복", "phone": "010-4716-0800", "deceased": false },
+      "mother": { "name": "강영숙", "phone": "010-4716-0800", "deceased": false }
     }
   },
 
   "ceremony": {
     "datetime": "2027-03-13T15:00:00+09:00",
-    "durationMinutes": 120,
+    "durationMinutes": 60,
     "venue": {
       "name": "남산한남웨딩가든",
       "hall": "야외 정원 웨딩홀",
