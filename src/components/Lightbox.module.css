@@ -1,0 +1,82 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(24, 22, 20, 0.94);
+  color: #FAF8F5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 16px);
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+}
+
+.counter {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: rgba(250, 248, 245, 0.85);
+}
+
+.closeBtn {
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FAF8F5;
+  font-size: 22px;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 76dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 48px;
+  min-height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: rgba(250, 248, 245, 0.9);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius-sm);
+}
+
+.prevBtn {
+  left: 4px;
+}
+
+.nextBtn {
+  right: 4px;
+}
+
+.caption {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(250, 248, 245, 0.78);
+}

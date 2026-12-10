@@ -1,0 +1,69 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Optimize images (원본 → WebP 1080px)
+        run: npm run images:optimize
+
+      - name: Generate gallery.json
+        run: npm run gallery:gen
+
+      - name: Generate wedding.ics
+        run: npm run ics:gen
+
+      - name: Validate wedding.json (Zod)
+        run: npm run data:validate
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Unit & QA tests
+        run: npm run test:unit
+
+      - name: Production build
+        run: npm run build
+
+      - name: Security & bundle budget check (SEC-07, PERF-04)
+        run: npm run verify:security
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,56 @@
+/* Modern Instagram-Editorial Wedding Design Tokens */
+:root {
+  --color-bg: #FAF8F5;
+  --color-bg-page: #F2EFEA;
+  --color-bg-elevated: #FFFFFF;
+  --color-text-primary: #262320;
+  --color-text-secondary: #686058;
+  --color-text-tertiary: #7A7269;
+  --color-text-muted: #9A9289;
+  --color-line: #ECE7E0;
+  --color-accent: #8A7B6C;
+  --color-accent-dark: #685A4D;
+  --color-accent-soft: #F3EEE7;
+  --color-blush: #D98A7C;
+  --color-blush-soft: #FBF1EE;
+  --color-sage: #6C846E;
+  --color-sage-soft: #EEF3EE;
+  --color-ig-ring: linear-gradient(135deg, #E8B89A 0%, #D98A7C 48%, #9B7E74 100%);
+  --color-error: #B44A3C;
+  --color-success: #4E7A5B;
+
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+
+  --font-size-display: 30px;
+  --font-size-title: 22px;
+  --font-size-body: 17px;
+  --font-size-caption: 14px;
+  --font-size-micro: 12px;
+
+  --line-height-tight: 1.35;
+  --line-height-normal: 1.7;
+  --line-height-loose: 1.95;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 36px;
+  --space-xl: 56px;
+  --space-section: 76px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --layout-max-width: 480px;
+  --layout-gutter: 20px;
+
+  --motion-duration: 550ms;
+  --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-offset-y: 20px;
+
+  --touch-target-min: 48px;
+}

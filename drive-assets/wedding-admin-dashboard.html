@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이태욱 ♥ 차승준 · 방명록 &amp; 운영 대시보드 (Google Drive 보관용)</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #262320;
+      --sub: #686058;
+      --line: #E8E2DA;
+      --accent: #8A7B6C;
+      --blush: #D98A7C;
+      --sage: #6C846E;
+      --err: #B44A3C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .kicker { font-size: 12px; letter-spacing: 0.18em; color: var(--accent); margin: 0 0 6px; font-weight: 600; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { margin: 0; font-size: 14px; color: var(--sub); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .links a, button {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #FFF; }
+    .grid-form { display: grid; gap: 10px; margin-top: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 15px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat span { display: block; font-size: 12px; color: var(--sub); }
+    .stat strong { font-size: 22px; }
+    .ratio { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #EFE8DF; margin-top: 8px; }
+    .ratio-g { background: var(--accent); }
+    .ratio-b { background: var(--blush); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+    .tab-active { background: var(--text); color: #FFF; border-color: var(--text); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar input { flex: 1 1 180px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { background: var(--bg); color: var(--sub); }
+    .gb-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .gb-item:last-child { border-bottom: none; }
+    .gb-hidden { opacity: 0.5; }
+    .err { color: var(--err); font-size: 14px; margin: 8px 0 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <p class="kicker">WEDDING INVITATION · GOOGLE DRIVE DASHBOARD</p>
+      <h1>이태욱 ♥ 차승준 · 방명록 &amp; RSVP 대시보드</h1>
+      <p class="sub">2027년 3월 13일 토요일 오후 3시 · 남산한남웨딩가든 · 공유 폴더: Wedding Invitation (liah.cha@gmail.com)</p>
+      <div class="links">
+        <a href="https://drive.google.com/drive/folders/1lVp_2qzQKOLxJ_tQmgQap5rdBaGtJhwg" target="_blank" rel="noopener">📁 Wedding Invitation 폴더</a>
+        <a href="https://docs.google.com/spreadsheets/d/1BG57wt1rwTmgAg6oWe7ejzSF8If7YmUyqyaWGwWryKc/edit" target="_blank" rel="noopener">📗 방명록·RSVP 시트 (wedding-db-2027)</a>
+        <a href="https://liahcha.github.io/invitation/" target="_blank" rel="noopener">💌 모바일 청첩장</a>
+        <a href="https://liahcha.github.io/invitation/album.html" target="_blank" rel="noopener">📸 신랑·신부 사진첩</a>
+        <a href="https://liahcha.github.io/invitation/admin.html" target="_blank" rel="noopener">📊 웹 대시보드 (/admin)</a>
+      </div>
+    </section>
+
+    <section id="authCard" class="card">
+      <p class="kicker">APPS SCRIPT API 연결</p>
+      <p class="sub">배포된 Google Apps Script 웹앱 URL과 토큰을 입력하면 실시간 방명록·RSVP 집계를 조회할 수 있습니다. (입력값은 현재 브라우저 세션에만 보관됩니다)</p>
+      <form id="authForm" class="grid-form">
+        <div>
+          <label for="endpoint">Apps Script 웹앱 URL (/exec)</label>
+          <input id="endpoint" type="url" required placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div>
+          <label for="publicToken">공개 토큰 (PUBLIC_TOKEN)</label>
+          <input id="publicToken" type="password" required placeholder="PUBLIC_TOKEN" />
+        </div>
+        <div>
+          <label for="adminToken">관리자 토큰 (ADMIN_TOKEN)</label>
+          <input id="adminToken" type="password" required placeholder="ADMIN_TOKEN" />
+        </div>
+        <button type="submit" class="primary">대시보드 불러오기</button>
+        <p id="authErr" class="err hidden"></p>
+      </form>
+    </section>
+
+    <div id="dashArea" class="hidden">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <p class="kicker">LIVE SUMMARY</p>
+            <strong id="updatedAt" class="sub"></strong>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnBackup" type="button">Drive HTML 백업</button>
+            <button id="btnRefresh" type="button">새로고침</button>
+            <button id="btnLogout" type="button">연결 해제</button>
+          </div>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div style="margin-top:14px;">
+          <div id="ratioLabels" style="display:flex;justify-content:space-between;font-size:13px;"></div>
+          <div class="ratio"><div id="ratioG" class="ratio-g"></div><div id="ratioB" class="ratio-b"></div></div>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button id="tabRsvp" type="button" class="tab-active">RSVP 명단</button>
+        <button id="tabGb" type="button">방명록 관리</button>
+      </div>
+
+      <section id="panelRsvp" class="card">
+        <div class="toolbar">
+          <input id="searchName" type="search" placeholder="이름 검색" />
+          <button id="btnCsv" type="button">CSV 다운로드 (UTF-8)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>이름</th><th>구분</th><th>참석</th><th>인원</th><th>식사</th><th>연락처</th><th>메모</th></tr></thead>
+            <tbody id="rsvpBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panelGb" class="card hidden">
+        <div id="gbList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const SKEY = 'wedding_drive_dash_cfg_v1';
+    let cfg = null;
+    let rsvpHeader = [];
+    let rsvpRows = [];
+    let gbRows = [];
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    async function apiGet(params) {
+      const q = new URLSearchParams({ token: cfg.publicToken, adminToken: cfg.adminToken, ...params });
+      const res = await fetch(cfg.endpoint + '?' + q.toString(), { redirect: 'follow' });
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ token: cfg.publicToken, adminToken: cfg.adminToken, ...payload }),
+        redirect: 'follow',
+      });
+      return res.json();
+    }
+
+    async function loadDashboard() {
+      $('authErr').classList.add('hidden');
+      try {
+        const [sum, rsvp, gb] = await Promise.all([
+          apiGet({ action: 'admin.summary' }),
+          apiGet({ action: 'admin.list', type: 'rsvp' }),
+          apiGet({ action: 'admin.list', type: 'guestbook' }),
+        ]);
+        if (!sum.ok) {
+          throw new Error(sum.message === 'FORBIDDEN' ? '관리자 토큰이 올바르지 않습니다. (403)' : sum.message);
+        }
+        $('authCard').classList.add('hidden');
+        $('dashArea').classList.remove('hidden');
+        $('updatedAt').textContent = '마지막 갱신: ' + new Date().toLocaleTimeString('ko-KR');
+
+        const d = sum.data;
+        const cards = [
+          ['총 응답', d.rsvpTotal], ['참석', d.attendCount], ['불참', d.absentCount],
+          ['총 인원', d.headTotal], ['식사 인원', d.mealCount], ['방명록', d.guestbookCount],
+        ];
+        $('stats').innerHTML = cards.map(([l, v]) => `<div class="stat"><span>${l}</span><strong>${v}</strong></div>`).join('');
+        const tot = Math.max(1, d.headGroom + d.headBride);
+        const gp = Math.round((d.headGroom / tot) * 100);
+        $('ratioLabels').innerHTML = `<span>신랑측 ${d.headGroom}명</span><span>신부측 ${d.headBride}명</span>`;
+        $('ratioG').style.width = gp + '%';
+        $('ratioB').style.width = (100 - gp) + '%';
+
+        rsvpHeader = rsvp.ok ? rsvp.data.header : [];
+        rsvpRows = rsvp.ok ? rsvp.data.rows : [];
+        gbRows = gb.ok ? gb.data.rows : [];
+        renderRsvp();
+        renderGb();
+      } catch (err) {
+        $('authErr').textContent = err.message || '연결에 실패했습니다.';
+        $('authErr').classList.remove('hidden');
+      }
+    }
+
+    function renderRsvp() {
+      const q = ($('searchName').value || '').trim().toLowerCase();
+      const filtered = rsvpRows.filter((r) => !q || String(r[3] || '').toLowerCase().includes(q));
+      $('rsvpBody').innerHTML = filtered.length
+        ? filtered.map((r) => `<tr><td>${esc(r[3])}</td><td>${r[2]==='groom'?'신랑':'신부'}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${esc(r[6]||'-')}</td><td>${esc(r[7]||'-')}</td><td>${esc(r[8]||'')}</td></tr>`).join('')
+        : '<tr><td colspan="7" style="text-align:center;color:#686058;">응답이 없습니다.</td></tr>';
+    }
+
+    function renderGb() {
+      $('gbList').innerHTML = gbRows.length
+        ? gbRows.map((r) => {
+            const id = r[0];
+            const status = r[r.length >= 7 ? 6 : 4] || 'visible';
+            const hidden = status === 'hidden';
+            return `<div class="gb-item ${hidden ? 'gb-hidden' : ''}">
+              <div><strong>${esc(r[2])}</strong> <span class="sub">${esc(r[1])}</span><p style="margin:4px 0 0;">${esc(r[3])}</p></div>
+              <button type="button" data-id="${esc(id)}" data-hidden="${hidden ? '1' : '0'}">${hidden ? '공개' : '숨김'}</button>
+            </div>`;
+          }).join('')
+        : '<p class="sub" style="text-align:center;">방명록이 없습니다.</p>';
+
+      $('gbList').querySelectorAll('button[data-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const res = await apiPost({ action: 'admin.hide', id: btn.dataset.id, hidden: btn.dataset.hidden !== '1' });
+          if (res.ok) loadDashboard();
+        });
+      });
+    }
+
+    $('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      cfg = {
+        endpoint: $('endpoint').value.trim(),
+        publicToken: $('publicToken').value.trim(),
+        adminToken: $('adminToken').value.trim(),
+      };
+      sessionStorage.setItem(SKEY, JSON.stringify(cfg));
+      loadDashboard();
+    });
+
+    $('searchName').addEventListener('input', renderRsvp);
+    $('btnRefresh').addEventListener('click', loadDashboard);
+    $('btnLogout').addEventListener('click', () => {
+      sessionStorage.removeItem(SKEY);
+      cfg = null;
+      $('dashArea').classList.add('hidden');
+      $('authCard').classList.remove('hidden');
+    });
+    $('btnBackup').addEventListener('click', async () => {
+      const res = await apiPost({ action: 'admin.exportDriveHtml' });
+      alert(res.ok ? 'Wedding Invitation 폴더에 ' + res.data.fileName + ' 백업 완료!' : res.message);
+    });
+    $('btnCsv').addEventListener('click', () => {
+      const cell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const csv = '\uFEFF' + [rsvpHeader.map(cell).join(','), ...rsvpRows.map((r) => r.map(cell).join(','))].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'wedding-rsvp.csv';
+      a.click();
+    });
+    $('tabRsvp').addEventListener('click', () => {
+      $('tabRsvp').classList.add('tab-active'); $('tabGb').classList.remove('tab-active');
+      $('panelRsvp').classList.remove('hidden'); $('panelGb').classList.add('hidden');
+    });
+    $('tabGb').addEventListener('click', () => {
+      $('tabGb').classList.add('tab-active'); $('tabRsvp').classList.remove('tab-active');
+      $('panelGb').classList.remove('hidden'); $('panelRsvp').classList.add('hidden');
+    });
+
+    try {
+      const saved = sessionStorage.getItem(SKEY);
+      if (saved) { cfg = JSON.parse(saved); loadDashboard(); }
+    } catch (_) {}
+  </script>
+</body>
+</html>

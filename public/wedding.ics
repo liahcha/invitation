@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//wedding//invitation//KR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-20270313T060000Z@invitation
+DTSTAMP:20261210T053155Z
+DTSTART:20270313T060000Z
+DTEND:20270313T080000Z
+SUMMARY:이태욱 ♥ 차승준 결혼합니다
+LOCATION:남산한남웨딩가든 야외 정원 웨딩홀 서울특별시 용산구 소월로 323 (이태원동)
+DESCRIPTION:이태욱 ♥ 차승준 결혼합니다\n남산한남웨딩가든 야외 정원 웨딩홀 서울특별시 용산구 소월로 323 (이태원동)\nhttps://liahcha.github.io/invitation/
+URL:https://liahcha.github.io/invitation/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:내일은 결혼식입니다
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:2시간 후 결혼식이 시작됩니다
+END:VALARM
+END:VEVENT
+END:VCALENDAR

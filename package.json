@@ -1,0 +1,48 @@
+{
+  "name": "invitation",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mobile-first wedding invitation web app (WED-SPEC-001 v1.0)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest",
+    "test:unit": "vitest run",
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "gallery:gen": "node scripts/gen-gallery.mjs",
+    "ics:gen": "node scripts/gen-ics.mjs",
+    "data:validate": "tsx scripts/validate-data.mjs",
+    "verify:security": "node scripts/verify-security.mjs",
+    "prepare:data": "npm run images:optimize && npm run gallery:gen && npm run ics:gen && npm run data:validate",
+    "verify": "npm run gallery:gen && npm run ics:gen && npm run data:validate && npm run typecheck && npm run lint && npm run test:unit && npm run build && npm run verify:security"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "globals": "^15.14.0",
+    "jsdom": "^25.0.1",
+    "sharp": "^0.33.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

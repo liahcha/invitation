@@ -1,0 +1,221 @@
+.card {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+}
+
+.greeting {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-loose);
+  color: var(--color-text-primary);
+}
+
+.line {
+  margin: 0;
+}
+
+.coupleGrid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.coupleMiniCard {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 14px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.roleTag,
+.roleTagBride {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.roleTag {
+  background-color: var(--color-sage-soft);
+  color: var(--color-sage);
+}
+
+.roleTagBride {
+  background-color: var(--color-blush-soft);
+  color: var(--color-error);
+}
+
+.coupleName {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.coupleBio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.parentsBox {
+  margin-top: 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.parentLine {
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+.parentNames {
+  font-weight: 500;
+}
+
+.relation {
+  margin: 0 6px;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.childName {
+  font-weight: 700;
+}
+
+.contactTriggerWrap {
+  margin-top: 20px;
+}
+
+.flowerNotice {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background-color: var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background-color: rgba(46, 42, 38, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.modalTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.modalClose {
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--color-text-secondary);
+}
+
+.contactGroup {
+  margin-bottom: 18px;
+}
+
+.contactGroup:last-child {
+  margin-bottom: 0;
+}
+
+.groupLabel {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-line);
+  gap: 8px;
+}
+
+.contactRow:last-child {
+  border-bottom: none;
+}
+
+.contactRole {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.contactName {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.contactActions {
+  display: flex;
+  gap: 6px;
+}
+
+.iconBtn {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background-color: var(--color-bg);
+}
+
+.iconBtn:hover {
+  background-color: var(--color-accent-soft);
+}
