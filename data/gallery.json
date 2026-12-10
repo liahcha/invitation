@@ -1,0 +1,121 @@
+{
+  "items": [
+    {
+      "id": "g01",
+      "src": "images/gallery/g01.webp",
+      "thumb": "images/gallery/thumb/g01.webp",
+      "alt": "남산 봄 숲길을 함께 걷는 신랑 이태욱과 신부 차승준",
+      "caption": "따스한 햇살 아래 나란히 걷던 오후, 우리 두 사람의 첫 번째 봄날 🌿",
+      "location": "남산한남웨딩가든",
+      "takenAt": "2026. 10",
+      "likes": 128,
+      "width": 810,
+      "height": 1080,
+      "order": 1
+    },
+    {
+      "id": "g02",
+      "src": "images/gallery/g02.webp",
+      "thumb": "images/gallery/thumb/g02.webp",
+      "alt": "웨딩 반지를 끼고 마주 잡은 두 손",
+      "caption": "서로의 손을 꼭 잡고 평생을 약속한 순간 💍",
+      "location": "한남동",
+      "takenAt": "2026. 10",
+      "likes": 104,
+      "width": 1024,
+      "height": 1024,
+      "order": 2
+    },
+    {
+      "id": "g03",
+      "src": "images/gallery/g03.webp",
+      "thumb": "images/gallery/thumb/g03.webp",
+      "alt": "푸른 숲속 야외 정원 웨딩 아치와 예식 공간",
+      "caption": "3월 13일 오후 3시, 소중한 분들을 맞이할 남산의 작은 정원 ✨",
+      "location": "소월로 323 · 남산한남웨딩가든",
+      "takenAt": "2026. 11",
+      "likes": 119,
+      "width": 810,
+      "height": 1080,
+      "order": 3
+    },
+    {
+      "id": "g04",
+      "src": "images/gallery/g04.webp",
+      "thumb": "images/gallery/thumb/g04.webp",
+      "alt": "따뜻한 햇살 스튜디오에서 마주 본 신랑과 신부",
+      "caption": "같은 곳을 바라보며 미소 짓는 모든 날이 오늘 같기를 🤍",
+      "location": "한남 스튜디오",
+      "takenAt": "2026. 11",
+      "likes": 146,
+      "width": 1024,
+      "height": 1024,
+      "order": 4
+    },
+    {
+      "id": "g05",
+      "src": "images/gallery/g05.webp",
+      "thumb": "images/gallery/thumb/g05.webp",
+      "alt": "하얀 꽃잎이 흩날리는 잔디밭 위 신랑과 신부",
+      "caption": "축복의 꽃잎처럼 환하게 피어날 우리의 새로운 시작을 함께해 주세요 🌸",
+      "location": "남산 정원",
+      "takenAt": "2026. 12",
+      "likes": 172,
+      "width": 1024,
+      "height": 1024,
+      "order": 5
+    },
+    {
+      "id": "g06",
+      "src": "images/gallery/g06.webp",
+      "thumb": "images/gallery/thumb/g06.webp",
+      "alt": "봄 나무 벤치에 나란히 앉아 미소 짓는 신랑과 신부",
+      "caption": "잠시 쉬어가는 벤치 위에서도 서로를 바라보며 웃던 오후 🍃",
+      "location": "남산 산책로",
+      "takenAt": "2026. 12",
+      "likes": 135,
+      "width": 1024,
+      "height": 1024,
+      "order": 6
+    },
+    {
+      "id": "g07",
+      "src": "images/gallery/g07.webp",
+      "thumb": "images/gallery/thumb/g07.webp",
+      "alt": "하얀 튤립 부케와 두 잔의 샴페인 테이블 세팅",
+      "caption": "함께 건배할 소중한 날을 기다리며 🥂",
+      "location": "남산한남웨딩가든",
+      "takenAt": "2026. 12",
+      "likes": 112,
+      "width": 1024,
+      "height": 1024,
+      "order": 7
+    },
+    {
+      "id": "g08",
+      "src": "images/gallery/g08.webp",
+      "thumb": "images/gallery/thumb/g08.webp",
+      "alt": "햇살이 비치는 정원 돌길을 손잡고 걷는 두 사람의 뒷모습",
+      "caption": "앞으로 걸어갈 수많은 계절을 늘 지금처럼 함께 걸어가겠습니다 🤍",
+      "location": "소월로 323",
+      "takenAt": "2026. 12",
+      "likes": 158,
+      "width": 810,
+      "height": 1080,
+      "order": 8
+    },
+    {
+      "id": "g09",
+      "src": "images/gallery/g09.webp",
+      "thumb": "images/gallery/thumb/g09.webp",
+      "alt": "노을빛 아래 환하게 웃고 있는 신랑 이태욱과 신부 차승준",
+      "caption": "2027년 3월 13일, 가장 따뜻한 미소로 맞이할게요 ✨",
+      "location": "남산한남웨딩가든",
+      "takenAt": "2026. 12",
+      "likes": 189,
+      "width": 1080,
+      "height": 1080,
+      "order": 9
+    }
+  ]
+}
