@@ -34,7 +34,7 @@
       "hall": "야외 정원 웨딩홀",
       "address": "서울특별시 용산구 소월로 323 (이태원동)",
       "addressDetail": "그랜드 하얏트 서울 인근 · 남산야외식물원 옆",
-      "phone": "02-790-0313",
+      "phone": null,
       "coord": { "lat": 37.5418, "lng": 126.9978 },
       "placeId": { "naver": null, "kakao": null },
       "mapUrls": {
@@ -96,7 +96,7 @@
     "greetingTitle": "봄날의 정원으로 초대합니다",
     "greeting": "서로의 계절이 되어주며 쌓아온 시간들,\n이제 같은 방향을 바라보며\n함께 걸어가려 합니다.\n\n따스한 봄바람이 불어오는 3월의 오후,\n남산의 푸른 정원에서\n귀한 걸음으로 축복해 주시면\n오래도록 감사한 마음으로 간직하겠습니다.",
     "heroCaption": "SPRING GARDEN WEDDING",
-    "instagramHandle": "taewook.seungjun",
+    "instagramHandle": "taewook.liah",
     "instagramBio": "2027. 03. 13 SAT 3PM · 남산한남웨딩가든 🌿",
     "storyHighlights": [
       {
@@ -185,7 +185,7 @@
   },
 
   "api": {
-    "endpoint": "__TBD__",
+    "endpoint": "https://script.google.com/macros/s/AKfycbzuseb1CZqoatrz-kFl93PDDJKPmlLLbYcilbqE8KwaItlMvNVOf9YckdStUijErG1zpA/exec",
     "publicToken": "853e282c1b098fc61faae3781e1ef4a2"
   },
 
