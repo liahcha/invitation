@@ -15,6 +15,7 @@ const optionalText = z.string().nullable().default(null);
 const parentSchema = z.object({
   name: optionalText,
   phone: optionalText,
+  kakaoUrl: optionalText.optional(),
   deceased: z.boolean().default(false),
 });
 
@@ -23,6 +24,7 @@ const personSchema = z.object({
   nameEn: optionalText,
   order: optionalText,
   phone: optionalText,
+  kakaoUrl: optionalText.optional(),
   bio: optionalText.optional(),
   father: parentSchema,
   mother: parentSchema,

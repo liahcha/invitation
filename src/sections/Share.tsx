@@ -148,12 +148,17 @@ export function Share({ data, visibility }: ShareProps) {
     );
   };
 
-  const openInstagramCamera = () => {
+  const openInstagramWithCopiedLink = async () => {
     const isMobile =
       typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    await copyText(pageUrl);
     if (isMobile) {
-      window.location.href = 'instagram://story-camera';
+      showToast('청첩장 링크를 복사했어요! 스토리에서 이미지 선택 후 [링크 스티커]에 붙여넣어 주세요.');
+      window.setTimeout(() => {
+        window.location.href = 'instagram://story-camera';
+      }, 300);
     } else {
+      showToast('청첩장 링크가 복사되었습니다. 모바일 인스타그램에서 이미지를 올려 공유해 주세요.');
       window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
     }
   };
@@ -174,37 +179,39 @@ export function Share({ data, visibility }: ShareProps) {
       return;
     }
 
-    // 링크 스티커용 청첩장 URL 클립보드 복사
-    void copyText(pageUrl);
-
-    // 모바일에서는 모달을 거치지 않고 즉시 네이티브 공유(Instagram 스토리 바로 선택) 호출
+    // 모바일: copyText()로 포커스/제스처를 깨지 않고 즉시 { files } 공유 시트 호출 (Instagram 스토리 바로 선택)
     if (isMobile) {
-      const shared = await shareStoryFileNative(generated.blob, shareTitle, pageUrl);
-      if (shared) {
-        showToast('청첩장 링크도 복사되었습니다. 스토리의 링크 스티커에 붙여넣어 보세요!');
+      const status = await shareStoryFileNative(generated.blob);
+      if (status === 'shared') {
+        void copyText(pageUrl);
+        showToast('공유 완료! 청첩장 링크도 복사해 두었으니 [링크 스티커]에 붙여넣어 보세요.');
         return;
       }
-      // Web Share 파일 공유 미지원 인앱 브라우저 등에서는 이미지 저장 후 인스타 스토리 카메라 바로 호출
-      downloadStoryImage(generated.dataUrl);
+      if (status === 'cancelled') {
+        return;
+      }
+      // 카톡 인앱 등 파일 공유 미지원 브라우저에서는 이미지 미리보기 + 2단계 바로가기 모달 오픈
+      void copyText(pageUrl);
       setStoryPreview(generated);
-      showToast('스토리 이미지를 저장했어요! 인스타그램 스토리에서 방금 저장된 이미지를 선택해 주세요.');
-      window.setTimeout(() => {
-        window.location.href = 'instagram://story-camera';
-      }, 450);
       return;
     }
 
+    void copyText(pageUrl);
     setStoryPreview(generated);
   };
 
   const handleNativeStoryShare = async () => {
     if (!storyPreview) return;
-    const shared = await shareStoryFileNative(storyPreview.blob, shareTitle, pageUrl);
-    if (!shared) {
-      downloadStoryImage(storyPreview.dataUrl);
-      showToast('스토리 이미지를 저장했어요! 인스타그램에서 바로 올려보세요.');
-      openInstagramCamera();
+    const status = await shareStoryFileNative(storyPreview.blob);
+    if (status === 'shared') {
+      void copyText(pageUrl);
+      showToast('공유 완료! 청첩장 링크도 복사되었습니다.');
+      return;
     }
+    if (status === 'cancelled') return;
+
+    downloadStoryImage(storyPreview.dataUrl);
+    await openInstagramWithCopiedLink();
   };
 
   return (
@@ -287,27 +294,29 @@ export function Share({ data, visibility }: ShareProps) {
             </div>
 
             <p className={styles.storyGuide}>
-              청첩장 링크가 클립보드에 복사되었습니다. 이미지를 저장하거나 공유한 뒤 인스타그램 스토리의 <strong>링크 스티커</strong>에 붙여넣어 주세요!
+              <strong>1)</strong> 이미지를 저장(또는 길게 눌러 사진에 저장)한 뒤{' '}
+              <strong>2)</strong> 인스타그램 스토리를 열어 이미지를 올리고, 자동 복사된 주소를{' '}
+              <strong>링크 스티커</strong>에 붙여넣으면 터치 시 청첩장으로 바로 연결됩니다.
             </p>
 
             <div className={styles.modalActions}>
+              <Button
+                variant="secondary"
+                fullWidth
+                onClick={() => {
+                  downloadStoryImage(storyPreview.dataUrl);
+                  showToast('스토리 카드 이미지를 저장했습니다.');
+                }}
+              >
+                ① 스토리 이미지 저장 (PNG)
+              </Button>
               <button
                 type="button"
                 className={styles.igBtn}
                 onClick={() => void handleNativeStoryShare()}
               >
-                인스타그램 스토리로 바로 공유
+                ② 링크 복사 + 인스타그램 스토리 열기 ↗
               </button>
-              <Button
-                variant="outline"
-                fullWidth
-                onClick={() => {
-                  downloadStoryImage(storyPreview.dataUrl);
-                  showToast('스토리 카드 PNG를 저장했습니다.');
-                }}
-              >
-                PNG 이미지 다운로드
-              </Button>
             </div>
           </div>
         </div>

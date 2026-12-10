@@ -7,7 +7,9 @@ import { AlbumView } from '../../src/Album';
 import { InvitationView } from '../../src/InvitationView';
 import { Gallery } from '../../src/sections/Gallery';
 import { Hero } from '../../src/sections/Hero';
+import { Invitation } from '../../src/sections/Invitation';
 import { Location } from '../../src/sections/Location';
+import { ScheduleCalendar } from '../../src/sections/ScheduleCalendar';
 import { computeSectionVisibility } from '../../src/lib/visibility';
 import { initApi, setApiTransport } from '../../src/lib/api';
 import { mapLinks } from '../../src/lib/map';
@@ -161,6 +163,27 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     expect(fetchSpy).toHaveBeenCalled();
 
     fetchSpy.mockRestore();
+  });
+
+  it('연락하기 모달에 문자 대신 전화와 카카오톡 버튼이 신랑·신부 번호로 표시되고 구글캘린더는 1시간(3~4시)으로 설정된다', async () => {
+    const user = userEvent.setup();
+    render(
+      <ToastProvider>
+        <Invitation data={SAMPLE_FULL_WEDDING} showParents={true} showContacts={true} />
+        <ScheduleCalendar data={SAMPLE_FULL_WEDDING} showDday={true} />
+      </ToastProvider>,
+    );
+
+    // 구글 캘린더 15:00~16:00 KST (= UTC 06:00~07:00) 확인
+    const gcalLink = screen.getByRole('link', { name: '구글 캘린더 추가' });
+    expect(gcalLink.getAttribute('href')).toContain('20270313T060000Z%2F20270313T070000Z');
+
+    // 연락하기 모달 확인
+    await user.click(screen.getByRole('button', { name: /연락하기/ }));
+    expect(screen.getByRole('link', { name: '신랑 이태욱 전화 걸기' })).toHaveAttribute('href', 'tel:01047169459');
+    expect(screen.getByRole('link', { name: '신부 차승준 전화 걸기' })).toHaveAttribute('href', 'tel:01047160800');
+    expect(screen.getAllByRole('button', { name: /카카오톡 열기/ }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('link', { name: /문자 보내기/ })).not.toBeInTheDocument();
   });
 
   it('Google Drive 보관용 단일 HTML 아카이브가 XSS를 이스케이프하고 Wedding Invitation 폴더명을 포함한다', () => {
