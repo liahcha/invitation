@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { GalleryItem, WeddingData } from './schema/wedding.schema';
 import { hasValue } from './schema/wedding.schema';
 import { initApi } from './lib/api';
+import { scrollToSection } from './lib/navigation';
 import { computeSectionVisibility } from './lib/visibility';
 import { Hero } from './sections/Hero';
 import { QuickNav } from './sections/QuickNav';
@@ -40,6 +41,18 @@ export function InvitationView({
     }
   }, [data.ceremony.venue.name, data.content.title]);
 
+  // 타 페이지(예: 사진첩 album.html -> /invitation/#guestbook)에서 해시와 함께 진입 시 자동 스크롤
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.hash) return;
+    const hash = window.location.hash;
+    const t1 = window.setTimeout(() => scrollToSection(hash, 'auto'), 60);
+    const t2 = window.setTimeout(() => scrollToSection(hash, 'smooth'), 280);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, []);
+
   const visibility = computeSectionVisibility(data, gallery, { mockApiActive });
 
   return (
@@ -62,7 +75,7 @@ export function InvitationView({
             items={gallery}
             columns={data.features.gallery.columns}
             enableLightbox={data.features.gallery.lightbox}
-            handle={data.content.instagramHandle || 'taewook.seungjun'}
+            handle={data.content.instagramHandle || 'taewook.liah'}
           />
         )}
 

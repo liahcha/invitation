@@ -57,7 +57,7 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
       hall: '야외 정원 웨딩홀',
       address: '서울특별시 용산구 소월로 323 (이태원동)',
       addressDetail: '그랜드 하얏트 서울 인근 · 남산야외식물원 옆',
-      phone: '02-790-0313',
+      phone: null,
       coord: { lat: 37.5418, lng: 126.9978 },
       placeId: { naver: null, kakao: null },
       mapUrls: {
@@ -94,7 +94,7 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
     greeting:
       '서로의 계절이 되어주며 쌓아온 시간들,\n이제 같은 방향을 바라보며\n함께 걸어가려 합니다.\n\n저희 두 사람이 사랑으로 하나 되는 날,\n귀한 걸음 하시어 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.',
     heroCaption: 'SPRING GARDEN WEDDING',
-    instagramHandle: 'taewook.seungjun',
+    instagramHandle: 'taewook.liah',
     instagramBio: '2027. 03. 13 SAT 3PM · 남산한남웨딩가든',
     storyHighlights: [],
     closingMessage: '귀한 걸음으로 축복해 주시는 모든 분들께 진심으로 감사드립니다.',

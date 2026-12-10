@@ -17,7 +17,7 @@ export function Gallery({
   items,
   columns = 3,
   enableLightbox = true,
-  handle = 'taewook.seungjun',
+  handle = 'taewook.liah',
 }: GalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 

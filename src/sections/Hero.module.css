@@ -432,7 +432,14 @@
   color: var(--color-text-secondary);
 }
 
+.storyModalFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .storyModalCta {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -441,5 +448,18 @@
   background-color: var(--color-text-primary);
   color: #FAF8F5;
   font-size: 15px;
+  font-weight: 600;
+}
+
+.storyModalSubCta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--color-text-primary);
+  font-size: 14px;
   font-weight: 600;
 }

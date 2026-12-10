@@ -26,7 +26,7 @@ export function AlbumView({ data, gallery }: AlbumViewProps) {
   const brideName = hasValue(data.couple.bride.name) ? data.couple.bride.name : '신부';
   const handle = hasValue(data.content.instagramHandle)
     ? data.content.instagramHandle
-    : 'taewook.seungjun';
+    : 'taewook.liah';
   const heroSrc = hasValue(data.media.hero.src) ? resolveAssetUrl(data.media.hero.src) : null;
 
   const toggleLike = (id: string) => {
@@ -74,8 +74,10 @@ export function AlbumView({ data, gallery }: AlbumViewProps) {
               <span>예식일</span>
             </div>
             <div className={styles.stat}>
-              <strong>03.13</strong>
-              <span>2027</span>
+              <strong>
+                {String(ceremony.month).padStart(2, '0')}.{String(ceremony.day).padStart(2, '0')}
+              </strong>
+              <span>{ceremony.year}</span>
             </div>
           </div>
         </div>
@@ -93,8 +95,8 @@ export function AlbumView({ data, gallery }: AlbumViewProps) {
             <a href={base} className={styles.bioBtnPrimary}>
               청첩장 보기
             </a>
-            <a href={`${base}#rsvp`} className={styles.bioBtnSecondary}>
-              참석 의사 전달
+            <a href={`${base}#guestbook`} className={styles.bioBtnSecondary}>
+              축하인사 남기기
             </a>
           </div>
         </div>

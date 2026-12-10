@@ -106,15 +106,15 @@
       <form id="authForm" class="grid-form">
         <div>
           <label for="endpoint">Apps Script 웹앱 URL (/exec)</label>
-          <input id="endpoint" type="url" required placeholder="https://script.google.com/macros/s/.../exec" />
+          <input id="endpoint" type="url" required value="https://script.google.com/macros/s/AKfycbzuseb1CZqoatrz-kFl93PDDJKPmlLLbYcilbqE8KwaItlMvNVOf9YckdStUijErG1zpA/exec" />
         </div>
         <div>
           <label for="publicToken">공개 토큰 (PUBLIC_TOKEN)</label>
-          <input id="publicToken" type="password" required placeholder="PUBLIC_TOKEN" />
+          <input id="publicToken" type="password" required value="853e282c1b098fc61faae3781e1ef4a2" />
         </div>
         <div>
-          <label for="adminToken">관리자 토큰 (ADMIN_TOKEN)</label>
-          <input id="adminToken" type="password" required placeholder="ADMIN_TOKEN" />
+          <label for="adminToken">관리자 비밀번호 (ADMIN_TOKEN)</label>
+          <input id="adminToken" type="password" required placeholder="관리자 비밀번호 입력" />
         </div>
         <button type="submit" class="primary">대시보드 불러오기</button>
         <p id="authErr" class="err hidden"></p>

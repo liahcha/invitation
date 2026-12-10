@@ -30,6 +30,8 @@ function isQaMode(): boolean {
 export interface AdminDashboardProps {
   ceremonyIso?: string;
   durationMinutes?: number;
+  coupleTitle?: string;
+  venueName?: string;
   allowMock?: boolean;
   defaultUseMock?: boolean;
 }
@@ -37,6 +39,8 @@ export interface AdminDashboardProps {
 export function AdminDashboard({
   ceremonyIso = '2027-03-13T15:00:00+09:00',
   durationMinutes = 120,
+  coupleTitle = '이태욱 ♥ 차승준 결혼합니다',
+  venueName = '남산한남웨딩가든',
   allowMock = false,
   defaultUseMock = false,
 }: AdminDashboardProps) {
@@ -188,9 +192,9 @@ export function AdminDashboard({
   const handleDownloadArchiveHtml = () => {
     if (!summary) return;
     const html = buildStandaloneArchiveHtml({
-      coupleTitle: '이태욱 ♥ 차승준 결혼합니다',
+      coupleTitle,
       ceremonyLabel: ceremony.fullKo,
-      venueName: '남산한남웨딩가든',
+      venueName,
       driveFolderName: 'Wedding Invitation',
       summary,
       rsvpRows: rsvpData?.rows ?? [],
@@ -509,6 +513,12 @@ export function AdminApp() {
       <AdminDashboard
         ceremonyIso={state.status === 'ready' ? state.data.ceremony.datetime : undefined}
         durationMinutes={state.status === 'ready' ? state.data.ceremony.durationMinutes : undefined}
+        coupleTitle={state.status === 'ready' ? state.data.content.title : undefined}
+        venueName={
+          state.status === 'ready' && hasValue(state.data.ceremony.venue.name)
+            ? state.data.ceremony.venue.name
+            : undefined
+        }
         allowMock={qa}
         defaultUseMock={qa && !hasEndpoint}
       />

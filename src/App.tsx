@@ -3,7 +3,6 @@ import { useWeddingData } from './hooks/useWeddingData';
 import { ToastProvider } from './hooks/useToast';
 import { setApiTransport } from './lib/api';
 import { computeSectionVisibility } from './lib/visibility';
-import { hasValue } from './schema/wedding.schema';
 import { InvitationView } from './InvitationView';
 import { resolveFixture, type FixturePresetId } from './dev/fixtures';
 import { createMockTransport } from './dev/mockApi';
@@ -28,10 +27,7 @@ function getInitialPreset(): FixturePresetId {
 function getInitialMock(): boolean {
   if (typeof window === 'undefined') return false;
   const params = new URLSearchParams(window.location.search);
-  if (params.get('mock') === '0') return false;
-  if (params.get('mock') === '1') return true;
-  // 로컬 개발 환경에서는 Apps Script 배포 전에도 방명록·RSVP를 즉시 체험할 수 있도록 기본 활성
-  return Boolean(import.meta.env.DEV);
+  return params.get('mock') === '1';
 }
 
 export function App() {
@@ -40,8 +36,7 @@ export function App() {
   const [preset, setPreset] = useState<FixturePresetId>(() => (qaAllowed ? getInitialPreset() : 'actual'));
   const [mockApiEnabled, setMockApiEnabled] = useState<boolean>(() => (qaAllowed ? getInitialMock() : false));
 
-  const realEndpointReady = state.status === 'ready' && hasValue(state.data.api.endpoint);
-  const effectiveMock = qaAllowed && mockApiEnabled && !realEndpointReady;
+  const effectiveMock = qaAllowed && mockApiEnabled;
 
   useEffect(() => {
     if (effectiveMock) {

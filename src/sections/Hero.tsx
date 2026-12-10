@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { StoryHighlight, WeddingData } from '../schema/wedding.schema';
 import { hasValue } from '../schema/wedding.schema';
 import { parseCeremony, resolveAssetUrl } from '../lib/format';
+import { scrollToSection } from '../lib/navigation';
 import { useToast } from '../hooks/useToast';
 import styles from './Hero.module.css';
 
@@ -53,8 +54,19 @@ export function Hero({ data, hasGallery = false }: HeroProps) {
   const handleBookmark = () => {
     setSaved((v) => !v);
     showToast(!saved ? '예식 일정을 저장 목록에 표시했어요. 아래 캘린더에 등록해 보세요!' : '저장을 해제했습니다.');
-    const el = document.getElementById('calendar');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('#calendar');
+  };
+
+  const handleStoryNavigate = (target: string) => {
+    setActiveStory(null);
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        const scrolled = scrollToSection(target);
+        if (!scrolled && target === '#guestbook') {
+          showToast('방명록 영역을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.');
+        }
+      }, 40);
+    });
   };
 
   return (
@@ -79,20 +91,20 @@ export function Hero({ data, hasGallery = false }: HeroProps) {
       {highlights.length > 0 && (
         <div className={styles.storyStrip} role="list" aria-label="청첩장 스토리 하이라이트">
           {highlights.map((story) => (
-            <button
-              key={story.id}
-              type="button"
-              role="listitem"
-              className={styles.storyItem}
-              onClick={() => setActiveStory(story)}
-            >
-              <span className={styles.storyRing}>
-                <span className={styles.storyInner} aria-hidden="true">
-                  {story.emoji}
+            <div key={story.id} role="listitem">
+              <button
+                type="button"
+                className={styles.storyItem}
+                onClick={() => setActiveStory(story)}
+              >
+                <span className={styles.storyRing}>
+                  <span className={styles.storyInner} aria-hidden="true">
+                    {story.emoji}
+                  </span>
                 </span>
-              </span>
-              <span className={styles.storyLabel}>{story.label}</span>
-            </button>
+                <span className={styles.storyLabel}>{story.label}</span>
+              </button>
+            </div>
           ))}
         </div>
       )}
@@ -162,10 +174,24 @@ export function Hero({ data, hasGallery = false }: HeroProps) {
             >
               <span aria-hidden="true">{liked ? '♥' : '♡'}</span>
             </button>
-            <a href="#guestbook" className={styles.iconAction} aria-label="방명록으로 이동">
+            <a
+              href="#guestbook"
+              className={styles.iconAction}
+              aria-label="방명록으로 이동"
+              onClick={(e) => {
+                if (scrollToSection('#guestbook')) e.preventDefault();
+              }}
+            >
               <span aria-hidden="true">💬</span>
             </a>
-            <a href="#share" className={styles.iconAction} aria-label="공유하기로 이동">
+            <a
+              href="#share"
+              className={styles.iconAction}
+              aria-label="공유하기로 이동"
+              onClick={(e) => {
+                if (scrollToSection('#share')) e.preventDefault();
+              }}
+            >
               <span aria-hidden="true">✈️</span>
             </a>
           </div>
@@ -237,13 +263,22 @@ export function Hero({ data, hasGallery = false }: HeroProps) {
             </div>
 
             {hasValue(activeStory.targetSection) && (
-              <a
-                href={activeStory.targetSection}
-                className={styles.storyModalCta}
-                onClick={() => setActiveStory(null)}
-              >
-                자세히 보러가기 →
-              </a>
+              <div className={styles.storyModalFooter}>
+                <button
+                  type="button"
+                  className={styles.storyModalCta}
+                  onClick={() => handleStoryNavigate(activeStory.targetSection!)}
+                >
+                  {activeStory.targetSection === '#guestbook'
+                    ? '축하인사 남기러 가기 (방명록) →'
+                    : '자세히 보러가기 →'}
+                </button>
+                {activeStory.targetSection === '#gallery' && hasGallery && (
+                  <a href={albumUrl} className={styles.storyModalSubCta}>
+                    사진첩 전체 페이지 열기 ↗
+                  </a>
+                )}
+              </div>
             )}
           </div>
         </div>

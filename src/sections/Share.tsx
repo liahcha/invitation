@@ -33,7 +33,7 @@ export function Share({ data, visibility }: ShareProps) {
   const venueName = hasValue(data.ceremony.venue.name) ? data.ceremony.venue.name : '';
   const handle = hasValue(data.content.instagramHandle)
     ? data.content.instagramHandle
-    : 'taewook.seungjun';
+    : 'taewook.liah';
 
   const pageUrl =
     typeof window !== 'undefined' && window.location.origin.startsWith('http')
@@ -77,8 +77,15 @@ export function Share({ data, visibility }: ShareProps) {
       if (res.ok) return;
     }
 
-    // Kakao JS Key 미등록 시 Web Share API 또는 카카오톡 공유 문구 복사 폴백
-    if (typeof navigator !== 'undefined' && navigator.share) {
+    const sharePayloadText = `${shareTitle}\n${shareDesc}\n${pageUrl}`;
+    const isMobile =
+      typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    // 1) 클립보드에 먼저 초대 문구+링크 복사 (카카오톡 진입 후 바로 붙여넣기 가능)
+    const copied = await copyText(sharePayloadText);
+
+    // 2) 모바일에서 Web Share API 지원 시 네이티브 공유 시트 호출 (카카오톡 바로 선택 가능)
+    if (isMobile && typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
           title: shareTitle,
@@ -86,12 +93,24 @@ export function Share({ data, visibility }: ShareProps) {
           url: pageUrl,
         });
         return;
-      } catch {
-        // User cancelled or fallback
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return;
       }
     }
 
-    const copied = await copyText(`${shareTitle}\n${shareDesc}\n${pageUrl}`);
+    // 3) 모바일에서 Web Share 미지원 시 카카오톡 앱 바로 열기 시도
+    if (isMobile) {
+      showToast(
+        copied
+          ? '초대 문구와 링크를 복사했습니다. 카카오톡을 열어 바로 붙여넣어 공유해 주세요!'
+          : '카카오톡을 열어 청첩장 링크를 공유해 주세요.',
+      );
+      window.setTimeout(() => {
+        window.location.href = 'kakaotalk://';
+      }, 350);
+      return;
+    }
+
     showToast(
       copied
         ? '카카오톡에 바로 붙여넣을 수 있도록 초대 문구와 링크를 복사했어요!'

@@ -175,7 +175,7 @@ export async function shareStoryFileNative(blob: Blob, title: string, url: strin
   }
 }
 
-export function downloadStoryImage(dataUrl: string, filename = 'taewook-seungjun-story.png'): void {
+export function downloadStoryImage(dataUrl: string, filename = 'taewook-liah-story.png'): void {
   const link = document.createElement('a');
   link.href = dataUrl;
   link.download = filename;

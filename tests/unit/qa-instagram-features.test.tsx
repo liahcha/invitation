@@ -5,6 +5,7 @@ import { SAMPLE_FULL_WEDDING, SAMPLE_GALLERY } from '../../src/dev/fixtures';
 import { ToastProvider } from '../../src/hooks/useToast';
 import { AlbumView } from '../../src/Album';
 import { Gallery } from '../../src/sections/Gallery';
+import { Hero } from '../../src/sections/Hero';
 import { Location } from '../../src/sections/Location';
 import { computeSectionVisibility } from '../../src/lib/visibility';
 import { mapLinks } from '../../src/lib/map';
@@ -20,6 +21,9 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     );
 
     expect(screen.getByText('이태욱 ♥ 차승준 웨딩 사진첩')).toBeInTheDocument();
+    expect(screen.getByText('@taewook.liah')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '축하인사 남기기' }).getAttribute('href')).toMatch(/#guestbook$/);
+    expect(screen.queryByRole('link', { name: '참석 의사 전달' })).not.toBeInTheDocument();
     expect(screen.getByText('좋아요 128개')).toBeInTheDocument();
 
     const likeButtons = screen.getAllByRole('button', { name: '좋아요' });
@@ -53,6 +57,8 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     );
     expect(links.naver.web).toBe('https://naver.me/FAPXf05C');
     expect(links.google.web).toBe('https://maps.app.goo.gl/fQcJa73JU5hEMrZj9');
+    expect(links.tmap.web).toBe('https://www.tmap.co.kr/');
+    expect(links.kakao.web).toContain('https://map.kakao.com/link/map/');
 
     const visibility = computeSectionVisibility(SAMPLE_FULL_WEDDING, SAMPLE_GALLERY);
     render(
@@ -60,6 +66,9 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
         <Location data={SAMPLE_FULL_WEDDING} visibility={visibility} />
       </ToastProvider>,
     );
+
+    // 예식장 전화번호 미노출 확인
+    expect(screen.queryByRole('link', { name: /예식장 전화/ })).not.toBeInTheDocument();
 
     // 기본 선택 네이버지도 -> 클릭 시 https://naver.me/FAPXf05C 열림
     await user.click(screen.getByRole('button', { name: /지도 보기 \(네이버지도 열기\)/ }));
@@ -75,6 +84,43 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     expect(screen.getByText('한강진역 2번 출구')).toBeInTheDocument();
 
     openSpy.mockRestore();
+  });
+
+  it('스토리 하이라이트의 자세히보기/축하인사 남기러가기 버튼이 해당 섹션으로 스크롤한다', async () => {
+    const user = userEvent.setup();
+    const scrollSpy = vi.fn();
+    const dataWithStories = {
+      ...SAMPLE_FULL_WEDDING,
+      content: {
+        ...SAMPLE_FULL_WEDDING.content,
+        storyHighlights: [
+          {
+            id: 'story-guestbook',
+            label: '축하인사',
+            emoji: '💬',
+            title: '따뜻한 한마디',
+            caption: '방명록에 축하를 남겨주세요.',
+            targetSection: '#guestbook',
+          },
+        ],
+      },
+    };
+
+    render(
+      <ToastProvider>
+        <Hero data={dataWithStories} hasGallery={true} />
+        <section id="guestbook" ref={(el) => { if (el) el.scrollIntoView = scrollSpy; }}>
+          방명록 영역
+        </section>
+      </ToastProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /축하인사/ }));
+    const cta = await screen.findByRole('button', { name: /축하인사 남기러 가기 \(방명록\)/ });
+    await user.click(cta);
+
+    await new Promise((r) => setTimeout(r, 80));
+    expect(scrollSpy).toHaveBeenCalled();
   });
 
   it('Google Drive 보관용 단일 HTML 아카이브가 XSS를 이스케이프하고 Wedding Invitation 폴더명을 포함한다', () => {

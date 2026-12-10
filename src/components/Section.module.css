@@ -1,5 +1,6 @@
 .section {
   padding: var(--space-section) var(--layout-gutter) 0;
+  scroll-margin-top: 64px;
 }
 
 .bleed {

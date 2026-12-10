@@ -1,4 +1,5 @@
 import type { SectionVisibility } from '../lib/visibility';
+import { scrollToSection } from '../lib/navigation';
 import styles from './QuickNav.module.css';
 
 interface QuickNavProps {
@@ -20,7 +21,16 @@ export function QuickNav({ visibility }: QuickNavProps) {
   return (
     <nav className={styles.nav} aria-label="빠른 이동">
       {links.map((item) => (
-        <a key={item.href} href={item.href} className={styles.link}>
+        <a
+          key={item.href}
+          href={item.href}
+          className={styles.link}
+          onClick={(e) => {
+            if (scrollToSection(item.href)) {
+              e.preventDefault();
+            }
+          }}
+        >
           {item.label}
         </a>
       ))}
