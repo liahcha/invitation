@@ -500,6 +500,10 @@ export function AdminApp() {
   const state = useWeddingData();
   const qa = isQaMode();
 
+  if (state.status === 'ready') {
+    initApi(state.data.api.endpoint, state.data.api.publicToken);
+  }
+
   useEffect(() => {
     if (state.status === 'ready') {
       initApi(state.data.api.endpoint, state.data.api.publicToken);

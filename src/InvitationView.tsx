@@ -28,6 +28,9 @@ export function InvitationView({
   mockApiActive = false,
   now,
 }: InvitationViewProps) {
+  // 자식 컴포넌트(Guestbook 등)의 useEffect보다 먼저 동기적으로 API 설정을 보장
+  initApi(data.api.endpoint, data.api.publicToken);
+
   useEffect(() => {
     initApi(data.api.endpoint, data.api.publicToken);
   }, [data.api.endpoint, data.api.publicToken]);

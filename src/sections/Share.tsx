@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { WeddingData } from '../schema/wedding.schema';
 import { hasValue } from '../schema/wedding.schema';
 import type { SectionVisibility } from '../lib/visibility';
@@ -24,8 +24,7 @@ export function Share({ data, visibility }: ShareProps) {
   const { showToast } = useToast();
   const [storyLoading, setStoryLoading] = useState(false);
   const [storyPreview, setStoryPreview] = useState<{ blob: Blob; dataUrl: string } | null>(null);
-
-  if (!visibility.shareSection) return null;
+  const cachedStoryRef = useRef<{ blob: Blob; dataUrl: string } | null>(null);
 
   const ceremony = parseCeremony(data.ceremony.datetime, data.ceremony.durationMinutes);
   const groomName = hasValue(data.couple.groom.name) ? data.couple.groom.name : '신랑';
@@ -34,6 +33,36 @@ export function Share({ data, visibility }: ShareProps) {
   const handle = hasValue(data.content.instagramHandle)
     ? data.content.instagramHandle
     : 'taewook.liah';
+  const heroUrl = hasValue(data.media.hero.src) ? resolveAssetUrl(data.media.hero.src) : null;
+
+  const ensureStoryCard = useCallback(async () => {
+    if (cachedStoryRef.current) return cachedStoryRef.current;
+    const generated = await generateInstagramStoryBlob({
+      groomName,
+      brideName,
+      dateEn: ceremony.compactEn,
+      dateKo: ceremony.fullKo,
+      venueName: venueName || 'WEDDING GARDEN',
+      handle,
+      heroImageUrl: heroUrl,
+    });
+    if (generated) {
+      cachedStoryRef.current = generated;
+    }
+    return generated;
+  }, [brideName, ceremony.compactEn, ceremony.fullKo, groomName, handle, heroUrl, venueName]);
+
+  // iOS Safari 사용자 제스처 타임아웃 방지: 마운트 후 유휴 시점에 9:16 스토리 PNG를 미리 생성해 캐시
+  useEffect(() => {
+    if (!visibility.shareSection || !visibility.instagramShare) return;
+    if (typeof window === 'undefined' || typeof HTMLCanvasElement === 'undefined') return;
+    const timer = window.setTimeout(() => {
+      void ensureStoryCard();
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [ensureStoryCard, visibility.instagramShare, visibility.shareSection]);
+
+  if (!visibility.shareSection) return null;
 
   const pageUrl =
     typeof window !== 'undefined' && window.location.origin.startsWith('http')
@@ -119,27 +148,52 @@ export function Share({ data, visibility }: ShareProps) {
     );
   };
 
+  const openInstagramCamera = () => {
+    const isMobile =
+      typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = 'instagram://story-camera';
+    } else {
+      window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+    }
+  };
+
   const handleInstagramStory = async () => {
-    setStoryLoading(true);
-    const heroUrl = hasValue(data.media.hero.src) ? resolveAssetUrl(data.media.hero.src) : null;
-    const generated = await generateInstagramStoryBlob({
-      groomName,
-      brideName,
-      dateEn: ceremony.compactEn,
-      dateKo: ceremony.fullKo,
-      venueName: venueName || 'WEDDING GARDEN',
-      handle,
-      heroImageUrl: heroUrl,
-    });
-    setStoryLoading(false);
+    const isMobile =
+      typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    let generated = cachedStoryRef.current;
+    if (!generated) {
+      setStoryLoading(true);
+      generated = await ensureStoryCard();
+      setStoryLoading(false);
+    }
 
     if (!generated) {
       showToast('스토리 이미지를 생성하지 못했습니다.', 'error');
       return;
     }
 
-    // 링크 스티커용 URL도 함께 복사
-    await copyText(pageUrl);
+    // 링크 스티커용 청첩장 URL 클립보드 복사
+    void copyText(pageUrl);
+
+    // 모바일에서는 모달을 거치지 않고 즉시 네이티브 공유(Instagram 스토리 바로 선택) 호출
+    if (isMobile) {
+      const shared = await shareStoryFileNative(generated.blob, shareTitle, pageUrl);
+      if (shared) {
+        showToast('청첩장 링크도 복사되었습니다. 스토리의 링크 스티커에 붙여넣어 보세요!');
+        return;
+      }
+      // Web Share 파일 공유 미지원 인앱 브라우저 등에서는 이미지 저장 후 인스타 스토리 카메라 바로 호출
+      downloadStoryImage(generated.dataUrl);
+      setStoryPreview(generated);
+      showToast('스토리 이미지를 저장했어요! 인스타그램 스토리에서 방금 저장된 이미지를 선택해 주세요.');
+      window.setTimeout(() => {
+        window.location.href = 'instagram://story-camera';
+      }, 450);
+      return;
+    }
+
     setStoryPreview(generated);
   };
 
@@ -148,7 +202,8 @@ export function Share({ data, visibility }: ShareProps) {
     const shared = await shareStoryFileNative(storyPreview.blob, shareTitle, pageUrl);
     if (!shared) {
       downloadStoryImage(storyPreview.dataUrl);
-      showToast('스토리 이미지를 저장했어요! 인스타그램 스토리에서 이미지를 선택하고 복사된 링크를 붙여주세요.');
+      showToast('스토리 이미지를 저장했어요! 인스타그램에서 바로 올려보세요.');
+      openInstagramCamera();
     }
   };
 
@@ -241,7 +296,7 @@ export function Share({ data, visibility }: ShareProps) {
                 className={styles.igBtn}
                 onClick={() => void handleNativeStoryShare()}
               >
-                스토리 공유 / 이미지 저장
+                인스타그램 스토리로 바로 공유
               </button>
               <Button
                 variant="outline"

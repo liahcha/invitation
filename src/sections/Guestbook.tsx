@@ -74,7 +74,7 @@ export function Guestbook({ data, visible }: GuestbookProps) {
   useEffect(() => {
     if (!visible) return;
     void fetchPage(1, false);
-  }, [fetchPage, visible]);
+  }, [fetchPage, visible, data.api.endpoint]);
 
   useEffect(() => {
     if (cooldown <= 0) return;

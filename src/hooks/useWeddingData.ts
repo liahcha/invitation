@@ -5,6 +5,7 @@ import {
   type GalleryItem,
   type WeddingData,
 } from '../schema/wedding.schema';
+import { initApi } from '../lib/api';
 
 export type WeddingDataState =
   | { status: 'loading' }
@@ -47,6 +48,8 @@ export function useWeddingData(): WeddingDataState {
           ? [...parsedGallery.data.items].sort((a, b) => a.order - b.order)
           : [];
 
+        // 자식 컴포넌트 마운트 전에 API 설정을 즉시 초기화 (초기 방명록 로드 race condition 방지)
+        initApi(parsedWedding.data.api.endpoint, parsedWedding.data.api.publicToken);
         setState({ status: 'ready', data: parsedWedding.data, gallery: items });
       })
       .catch(() => {

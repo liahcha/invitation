@@ -186,15 +186,12 @@ export function Location({ data, visibility }: LocationProps) {
         )}
       </div>
 
-      {/* 대중교통 + 도보 단계별 비주얼 길안내 */}
-      {visibility.walkingGuide && walkingGuide && (
+      {/* 대중교통 + 도보 한눈에 보기 (어르신 가독성 중심 · 1페이지 컴팩트 구성) */}
+      {visibility.walkingGuide && walkingGuide ? (
         <div className={styles.walkingCard} data-testid="walking-guide">
           <div className={styles.walkingHead}>
-            <span className={styles.walkingPill}>도보 · 대중교통 길안내</span>
-            <h3 className={styles.walkingTitle}>헷갈리지 않게 찾아오세요 🌿</h3>
-            {hasValue(walkingGuide.summary) && (
-              <p className={styles.walkingSummary}>{walkingGuide.summary}</p>
-            )}
+            <span className={styles.walkingPill}>오시는 길 한눈에 보기</span>
+            <h3 className={styles.walkingTitle}>대중교통 · 도보 안내</h3>
           </div>
 
           {walkingImageSrc && (
@@ -208,7 +205,7 @@ export function Location({ data, visibility }: LocationProps) {
                 src={walkingImageSrc}
                 alt={`${venueName} 한강진역 405번 버스 및 도보 이동 일러스트 안내도`}
                 width={1080}
-                height={675}
+                height={608}
                 loading="lazy"
                 decoding="async"
                 className={styles.walkingImg}
@@ -237,40 +234,61 @@ export function Location({ data, visibility }: LocationProps) {
             </ol>
           )}
 
-          {hasValue(walkingGuide.altRouteDetail) && (
-            <div className={styles.altRouteBox}>
-              <strong>{walkingGuide.altRouteTitle || '다른 방면 이용 시'}</strong>
-              <p>{walkingGuide.altRouteDetail}</p>
-            </div>
+          <ul className={styles.bulletInfo} aria-label="교통 및 주차 핵심 안내">
+            {hasValue(walkingGuide.altRouteDetail) && (
+              <li>
+                <strong>{walkingGuide.altRouteTitle || '다른 방면'}</strong>
+                <span>{walkingGuide.altRouteDetail}</span>
+              </li>
+            )}
+            {hasValue(walkingGuide.tip) && (
+              <li>
+                <strong>택시 추천</strong>
+                <span>{walkingGuide.tip}</span>
+              </li>
+            )}
+            {hasValue(transport.parking) && (
+              <li>
+                <strong>주차 안내</strong>
+                <span>{transport.parking}</span>
+              </li>
+            )}
+            {hasValue(transport.carNavi) && (
+              <li>
+                <strong>내비 검색</strong>
+                <span>{transport.carNavi}</span>
+              </li>
+            )}
+            {hasValue(meal) && (
+              <li>
+                <strong>식사 안내</strong>
+                <span>{meal}</span>
+              </li>
+            )}
+          </ul>
+        </div>
+      ) : (
+        <>
+          {transportList.length > 0 && (
+            <dl className={styles.transportList}>
+              {transportList.map((item) => (
+                <div key={item.label} className={styles.transportItem}>
+                  <dt className={styles.transportLabel}>
+                    <span aria-hidden="true">{item.icon}</span> {item.label}
+                  </dt>
+                  <dd className={styles.transportValue}>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
 
-          {hasValue(walkingGuide.tip) && (
-            <div className={styles.tipBox}>
-              <strong>💡 편하게 오시는 팁</strong>
-              <p>{walkingGuide.tip}</p>
+          {hasValue(meal) && (
+            <div className={styles.mealBox}>
+              <p className={styles.mealTitle}>🍽️ 식사 안내</p>
+              <p className={styles.mealText}>{meal}</p>
             </div>
           )}
-        </div>
-      )}
-
-      {transportList.length > 0 && (
-        <dl className={styles.transportList}>
-          {transportList.map((item) => (
-            <div key={item.label} className={styles.transportItem}>
-              <dt className={styles.transportLabel}>
-                <span aria-hidden="true">{item.icon}</span> {item.label}
-              </dt>
-              <dd className={styles.transportValue}>{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {hasValue(meal) && (
-        <div className={styles.mealBox}>
-          <p className={styles.mealTitle}>🍽️ 식사 안내</p>
-          <p className={styles.mealText}>{meal}</p>
-        </div>
+        </>
       )}
 
       {guideZoomOpen && walkingImageSrc && (

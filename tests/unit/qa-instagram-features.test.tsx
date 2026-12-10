@@ -4,10 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { SAMPLE_FULL_WEDDING, SAMPLE_GALLERY } from '../../src/dev/fixtures';
 import { ToastProvider } from '../../src/hooks/useToast';
 import { AlbumView } from '../../src/Album';
+import { InvitationView } from '../../src/InvitationView';
 import { Gallery } from '../../src/sections/Gallery';
 import { Hero } from '../../src/sections/Hero';
 import { Location } from '../../src/sections/Location';
 import { computeSectionVisibility } from '../../src/lib/visibility';
+import { initApi, setApiTransport } from '../../src/lib/api';
 import { mapLinks } from '../../src/lib/map';
 import { buildStandaloneArchiveHtml } from '../../src/lib/archiveHtml';
 
@@ -121,6 +123,44 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
 
     await new Promise((r) => setTimeout(r, 80));
     expect(scrollSpy).toHaveBeenCalled();
+  });
+
+  it('초기 마운트 시 initApi 선행 초기화로 방명록이 API 미설정 없이 즉시 목록을 불러온다', async () => {
+    setApiTransport(null);
+    initApi('', '');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        data: {
+          items: [
+            { id: 'gb_live_1', createdAt: '2026-12-10 15:00', name: '초기하객', message: '첫 접속 자동 로드 확인!' },
+          ],
+          total: 1,
+          hasMore: false,
+        },
+      }),
+    } as Response);
+
+    const liveData = {
+      ...SAMPLE_FULL_WEDDING,
+      api: {
+        endpoint: 'https://script.google.com/macros/s/test-live/exec',
+        publicToken: 'pub-token',
+      },
+    };
+
+    render(
+      <ToastProvider>
+        <InvitationView data={liveData} gallery={SAMPLE_GALLERY} mockApiActive={false} />
+      </ToastProvider>,
+    );
+
+    expect(await screen.findByText('첫 접속 자동 로드 확인!')).toBeInTheDocument();
+    expect(screen.queryByText('API 미설정')).not.toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalled();
+
+    fetchSpy.mockRestore();
   });
 
   it('Google Drive 보관용 단일 HTML 아카이브가 XSS를 이스케이프하고 Wedding Invitation 폴더명을 포함한다', () => {
