@@ -1,57 +1,141 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="35%" r="72%">
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFDF9"/>
-      <stop offset="65%" stop-color="#F9F4EC"/>
-      <stop offset="100%" stop-color="#EDE3D5"/>
-    </radialGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E4B89B"/>
-      <stop offset="50%" stop-color="#D98A7C"/>
-      <stop offset="100%" stop-color="#8A7B6C"/>
+      <stop offset="55%" stop-color="#FDF2EB"/>
+      <stop offset="100%" stop-color="#F7E4DA"/>
     </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F28482"/>
+      <stop offset="100%" stop-color="#E05A5E"/>
+    </linearGradient>
+    <clipPath id="coupleClip">
+      <circle cx="256" cy="222" r="154"/>
+    </clipPath>
   </defs>
 
-  <!-- Warm ivory rounded background -->
-  <rect width="512" height="512" fill="url(#bgGlow)"/>
+  <!-- Warm pastel spring background -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="222" r="185" fill="url(#halo)"/>
 
-  <!-- Minimalist editorial arch frame -->
-  <path d="M 78 434 L 78 228 A 178 178 0 0 1 434 228 L 434 434 Z"
-        fill="none" stroke="url(#ringGrad)" stroke-width="5" stroke-opacity="0.78"/>
-  <path d="M 96 416 L 96 230 A 160 160 0 0 1 416 230 L 416 416 Z"
-        fill="none" stroke="#CBBCA8" stroke-width="1.8" stroke-opacity="0.8"/>
-
-  <!-- Delicate sage botanical wreath accent -->
-  <g fill="#6C846E" opacity="0.85">
-    <ellipse cx="232" cy="112" rx="16" ry="6" transform="rotate(-24 232 112)"/>
-    <ellipse cx="209" cy="124" rx="12" ry="5" transform="rotate(-40 209 124)"/>
-    <ellipse cx="280" cy="112" rx="16" ry="6" transform="rotate(24 280 112)"/>
-    <ellipse cx="303" cy="124" rx="12" ry="5" transform="rotate(40 303 124)"/>
+  <!-- Subtle spring garden ring + tiny sage leaves & blossoms -->
+  <circle cx="256" cy="222" r="162" fill="#FFFDFB" stroke="#E5CFC2" stroke-width="4"/>
+  <g fill="#7FA082" opacity="0.88">
+    <ellipse cx="104" cy="152" rx="16" ry="7" transform="rotate(-48 104 152)"/>
+    <ellipse cx="94" cy="182" rx="13" ry="6" transform="rotate(-72 94 182)"/>
+    <ellipse cx="408" cy="152" rx="16" ry="7" transform="rotate(48 408 152)"/>
+    <ellipse cx="418" cy="182" rx="13" ry="6" transform="rotate(72 418 182)"/>
+    <ellipse cx="222" cy="56" rx="14" ry="6" transform="rotate(-14 222 56)"/>
+    <ellipse cx="290" cy="56" rx="14" ry="6" transform="rotate(14 290 56)"/>
   </g>
-  <!-- Soft blush heart motif -->
-  <path d="M 256 121 C 256 121 243 111 243 103.5 C 243 99.2 246.5 96 250.5 96 C 253.2 96 255.1 97.5 256 99.4 C 256.9 97.5 258.8 96 261.5 96 C 265.5 96 269 99.2 269 103.5 C 269 111 256 121 256 121 Z"
-        fill="#D98A7C"/>
+  <circle cx="116" cy="128" r="7" fill="#F2A4A0"/>
+  <circle cx="396" cy="128" r="7" fill="#F2A4A0"/>
+  <circle cx="256" cy="52" r="6" fill="#E88B88"/>
 
-  <!-- Refined vector monogram: T & L (crisp across all renderers without font fallback issues) -->
-  <!-- T -->
-  <g fill="#262320">
-    <rect x="132" y="198" width="90" height="7" rx="2"/>
-    <rect x="173" y="202" width="8" height="106" rx="2"/>
-    <rect x="157" y="303" width="40" height="5" rx="2"/>
-    <!-- L -->
-    <rect x="296" y="198" width="8" height="110" rx="2"/>
-    <rect x="282" y="198" width="36" height="5" rx="2"/>
-    <rect x="282" y="302" width="90" height="7" rx="2"/>
-    <rect x="366" y="286" width="6" height="23" rx="2"/>
+  <!-- Couple Caricature Illustration clipped neatly inside circular portrait -->
+  <g clip-path="url(#coupleClip)">
+    <!-- Soft sky-cream backdrop inside circle -->
+    <rect x="96" y="62" width="320" height="320" fill="#FFF9F4"/>
+
+    <!-- Bride's flowing sheer white veil behind -->
+    <path d="M 278 158 C 266 230, 260 310, 250 385 L 408 385 C 402 290, 392 215, 368 156 Z"
+          fill="#FFFFFF" stroke="#E9DFD5" stroke-width="2.5"/>
+
+    <!-- GROOM (Taewook - Left) -->
+    <!-- Charcoal tuxedo body -->
+    <path d="M 118 386 C 122 308, 150 280, 194 280 C 238 280, 262 308, 266 386 Z" fill="#3B3D42"/>
+    <!-- White dress shirt V -->
+    <polygon points="176,282 212,282 194,334" fill="#FFFFFF"/>
+    <!-- Tuxedo lapels -->
+    <polygon points="176,282 162,306 194,334" fill="#2A2C30"/>
+    <polygon points="212,282 226,306 194,334" fill="#2A2C30"/>
+    <!-- Cute bowtie -->
+    <polygon points="194,296 177,288 177,304" fill="#E05A5E"/>
+    <polygon points="194,296 211,288 211,304" fill="#E05A5E"/>
+    <circle cx="194" cy="296" r="4.5" fill="#C9484C"/>
+    <!-- Boutonniere -->
+    <circle cx="222" cy="316" r="5" fill="#FFFFFF"/>
+    <circle cx="222" cy="316" r="2.2" fill="#E88B88"/>
+    <!-- Neck -->
+    <rect x="183" y="256" width="22" height="28" rx="9" fill="#FCDCC8"/>
+    <!-- Groom ears -->
+    <circle cx="144" cy="212" r="12" fill="#FCDCC8"/>
+    <circle cx="244" cy="212" r="12" fill="#FCDCC8"/>
+    <!-- Groom head -->
+    <ellipse cx="194" cy="206" rx="50" ry="54" fill="#FDE4D3"/>
+    <!-- Groom hair (modern Korean soft comma bangs) -->
+    <path d="M 142 204 C 140 156, 166 136, 198 136 C 234 136, 250 160, 246 204
+             C 242 184, 232 172, 218 168 C 210 184, 196 186, 186 172
+             C 172 186, 152 188, 142 204 Z" fill="#3A2E2B"/>
+    <!-- Groom happy smiling eyes -->
+    <path d="M 166 206 Q 174 196 182 206" fill="none" stroke="#2E2520" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M 206 206 Q 214 196 222 206" fill="none" stroke="#2E2520" stroke-width="4.2" stroke-linecap="round"/>
+    <!-- Groom rosy cheeks -->
+    <ellipse cx="163" cy="220" rx="10" ry="6" fill="#F4A5A2" opacity="0.55"/>
+    <ellipse cx="225" cy="220" rx="10" ry="6" fill="#F4A5A2" opacity="0.55"/>
+    <!-- Groom warm smile -->
+    <path d="M 183 226 Q 194 238 205 226" fill="none" stroke="#C96B63" stroke-width="3.8" stroke-linecap="round"/>
+
+    <!-- BRIDE (Seungjun - Right) -->
+    <!-- Back hair -->
+    <path d="M 268 206 C 264 150, 294 136, 322 136 C 354 136, 380 156, 376 218
+             C 374 260, 366 292, 356 306 L 284 306 C 272 288, 270 250, 268 206 Z" fill="#46352F"/>
+    <!-- Bride ivory silk wedding dress -->
+    <path d="M 254 386 C 260 314, 282 288, 322 288 C 362 288, 386 314, 392 386 Z"
+          fill="#FFFFFF" stroke="#E5DBD0" stroke-width="2.5"/>
+    <!-- Sweetheart neckline collar -->
+    <path d="M 284 300 Q 303 316 322 306 Q 341 316 360 300" fill="none" stroke="#DFD3C6" stroke-width="2.5"/>
+    <!-- Pearl necklace -->
+    <g fill="#FFFDFB" stroke="#D8C8B8" stroke-width="1">
+      <circle cx="308" cy="287" r="3"/>
+      <circle cx="315" cy="291" r="3"/>
+      <circle cx="322" cy="292" r="3.2"/>
+      <circle cx="329" cy="291" r="3"/>
+      <circle cx="336" cy="287" r="3"/>
+    </g>
+    <!-- Neck -->
+    <rect x="312" y="258" width="20" height="26" rx="8" fill="#FCDCC8"/>
+    <!-- Bride head -->
+    <ellipse cx="322" cy="210" rx="48" ry="52" fill="#FDE6D6"/>
+    <!-- Bride front bangs -->
+    <path d="M 274 202 C 276 156, 300 144, 324 144 C 350 144, 370 162, 370 202
+             C 356 184, 342 172, 326 168 C 312 182, 290 186, 274 202 Z" fill="#46352F"/>
+    <!-- Pearl bridal tiara / hairband -->
+    <path d="M 284 156 Q 322 134 360 156" fill="none" stroke="#F7EFE5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="302" cy="147" r="4" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="1"/>
+    <circle cx="322" cy="143" r="5" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="1"/>
+    <circle cx="342" cy="147" r="4" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="1"/>
+    <!-- Bride happy smiling eyes -->
+    <path d="M 294 210 Q 302 200 310 210" fill="none" stroke="#2E2520" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 334 210 Q 342 200 350 210" fill="none" stroke="#2E2520" stroke-width="4" stroke-linecap="round"/>
+    <!-- Bride rosy cheeks -->
+    <ellipse cx="292" cy="224" rx="10" ry="6" fill="#F49D9A" opacity="0.6"/>
+    <ellipse cx="352" cy="224" rx="10" ry="6" fill="#F49D9A" opacity="0.6"/>
+    <!-- Bride warm smile -->
+    <path d="M 312 229 Q 322 240 332 229" fill="none" stroke="#C96B63" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Mini bridal bouquet between them -->
+    <g transform="translate(262, 336)">
+      <ellipse cx="-16" cy="-6" rx="14" ry="7" fill="#7FA082" transform="rotate(-30 -16 -6)"/>
+      <ellipse cx="16" cy="-6" rx="14" ry="7" fill="#7FA082" transform="rotate(30 16 -6)"/>
+      <circle cx="-10" cy="-4" r="11" fill="#FFFDF9" stroke="#E5D8CC" stroke-width="1.5"/>
+      <circle cx="10" cy="-4" r="11" fill="#FFFDF9" stroke="#E5D8CC" stroke-width="1.5"/>
+      <circle cx="0" cy="-12" r="12" fill="#F9D5D3" stroke="#EAB9B6" stroke-width="1.5"/>
+      <circle cx="0" cy="4" r="10" fill="#FFFFFF" stroke="#E5D8CC" stroke-width="1.5"/>
+    </g>
+
+    <!-- Floating heart between groom & bride -->
+    <path d="M 258 142 C 258 142 234 124 234 110 C 234 101.5 240.8 95 248.8 95 C 253.8 95 256.8 97.8 258 101.4 C 259.2 97.8 262.2 95 267.2 95 C 275.2 95 282 101.5 282 110 C 282 124 258 142 258 142 Z"
+          fill="url(#heartGrad)"/>
   </g>
 
-  <!-- Fine blush ampersand / ring divider -->
-  <circle cx="256" cy="254" r="24" fill="none" stroke="#D98A7C" stroke-width="3.2"/>
-  <circle cx="256" cy="254" r="4.5" fill="#D98A7C"/>
-
-  <!-- Subtle bottom date line -->
-  <line x1="166" y1="352" x2="346" y2="352" stroke="#D8CEC2" stroke-width="1.8"/>
-  <circle cx="218" cy="378" r="3" fill="#8A7B6C"/>
-  <circle cx="256" cy="378" r="4.5" fill="#D98A7C"/>
-  <circle cx="294" cy="378" r="3" fill="#8A7B6C"/>
+  <!-- Crisp ivory bottom pill badge with 태욱♥승준 -->
+  <rect x="64" y="388" width="384" height="82" rx="41" fill="#FFFFFF" stroke="#E4CFC2" stroke-width="4"/>
+  <text x="256" y="445" text-anchor="middle"
+        font-family="Apple SD Gothic Neo, AppleGothic, Pretendard, sans-serif"
+        font-size="48" font-weight="700" letter-spacing="2" fill="#2E2520">태욱<tspan fill="#E05A5E"> ♥ </tspan>승준</text>
 </svg>
