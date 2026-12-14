@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.1",
-    "lastUpdated": "2026-12-10",
+    "version": "1.2",
+    "lastUpdated": "2026-12-14",
     "isDraft": false
   },
 
@@ -12,8 +12,8 @@
       "order": "차남",
       "phone": "010-4716-9459",
       "bio": "따뜻한 커피와 산책을 좋아하는 다정한 신랑",
-      "father": { "name": "이ㅁㅁ", "phone": "010-4716-9459", "deceased": false },
-      "mother": { "name": "ㅁㅁㅁ", "phone": "010-4716-9459", "deceased": false }
+      "father": { "name": "이윤섭", "phone": "010-4716-9459", "deceased": false },
+      "mother": { "name": "강점옥", "phone": "010-4716-9459", "deceased": false }
     },
     "bride": {
       "name": "차승준",
@@ -27,91 +27,91 @@
   },
 
   "ceremony": {
-    "datetime": "2027-03-13T15:00:00+09:00",
+    "datetime": "2027-04-24T15:00:00+09:00",
     "durationMinutes": 60,
     "venue": {
-      "name": "남산한남웨딩가든",
-      "hall": "야외 정원 웨딩홀",
-      "address": "서울특별시 용산구 소월로 323 (이태원동)",
-      "addressDetail": "그랜드 하얏트 서울 인근 · 남산야외식물원 옆",
+      "name": "서울시립대 자작마루",
+      "hall": "캠퍼스 내 붉은 벽돌 예식홀",
+      "address": "서울특별시 동대문구 서울시립대로 163 (전농동)",
+      "addressDetail": "서울시립대학교 캠퍼스 내 법학관 맞은편",
       "phone": null,
-      "coord": { "lat": 37.5418, "lng": 126.9978 },
+      "coord": { "lat": 37.583866, "lng": 127.058777 },
       "placeId": { "naver": null, "kakao": null },
       "mapUrls": {
-        "naver": "https://naver.me/FAPXf05C",
+        "naver": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9E%90%EC%9E%91%EB%A7%88%EB%A3%A8",
         "kakao": null,
-        "google": "https://maps.app.goo.gl/fQcJa73JU5hEMrZj9"
+        "google": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9E%90%EC%9E%91%EB%A7%88%EB%A3%A8"
       },
       "mapImage": "/images/walking-guide.webp"
     },
     "transport": {
-      "subway": "6호선 한강진역 2번 출구 → 405번 버스 환승 ('하얏트호텔' 하차)",
-      "bus": "간선 405 · 402번 '하얏트호텔' 정류장 하차 (도보 3분)",
-      "parking": "자체 주차 협소 · 남산야외식물원 / 이태원2동 공영주차장(유료) 이용",
+      "subway": "1호선·경의중앙·수인분당선 청량리역 4·5번 출구 → 버스 환승 후 정문 도보 10분 / 회기역 2번 출구 → 후문 도보 15분",
+      "bus": "간선 121·420·720 / 지선 2230·3216·3220 '서울시립대학교앞' 정류장 하차",
+      "parking": "교내 부설주차장 여유(970여 대) · 최초 15분 무료 / 행사 방문 할인권 적용",
       "shuttle": null,
-      "carNavi": "내비게이션 '남산한남웨딩가든' 또는 '소월로 323' 검색"
+      "carNavi": "'서울시립대학교 자작마루' 또는 '서울시립대로 163' 검색"
     },
     "walkingGuide": {
       "image": "/images/walking-guide.webp",
-      "summary": "한강진역에서 405번 버스(5분) 또는 택시 이용 후 3분 도보를 추천합니다.",
+      "summary": "청량리역에서 버스로 시립대 정문 이동 후 캠퍼스 안쪽 법학관 맞은편으로 오시면 가장 찾기 쉽습니다.",
       "steps": [
         {
           "step": 1,
-          "badge": "6호선",
-          "title": "한강진역 2번 출구",
-          "detail": "블루스퀘어 앞 버스정류장 이동",
-          "duration": "1분"
+          "badge": "1호선·경의",
+          "title": "청량리역 4·5번 출구",
+          "detail": "롯데백화점 앞 버스 환승센터 이동",
+          "duration": "2분"
         },
         {
           "step": 2,
-          "badge": "405번",
-          "title": "'하얏트호텔' 정류장 하차",
-          "detail": "남산 방면 3정거장 이동",
+          "badge": "버스 환승",
+          "title": "'서울시립대학교앞' 하차",
+          "detail": "121·420·720 / 2230·3216·3220번 탑승",
           "duration": "5분"
         },
         {
           "step": 3,
-          "badge": "도보",
-          "title": "우측 소월로 산책로 직진",
-          "detail": "하얏트호텔 지나 남산야외식물원 방향",
-          "duration": "3분"
+          "badge": "캠퍼스 도보",
+          "title": "정문 → 중앙도서관·법학관 방향",
+          "detail": "캠퍼스 안쪽 산책로 따라 직진",
+          "duration": "10분"
         },
         {
           "step": 4,
           "badge": "도착 🌿",
-          "title": "남산한남웨딩가든 입구",
-          "detail": "숲길 사이 하얀 꽃 아치 표지판",
+          "title": "자작마루 (법학관 맞은편)",
+          "detail": "붉은 벽돌 단층 예식홀 (구 소강당)",
           "duration": "도착"
         }
       ],
-      "altRouteTitle": "서울역 · 시청 방면",
-      "altRouteDetail": "402·405번 탑승 → '하얏트호텔' 하차 후 육교 건너 도보 3분",
-      "tip": "구두·어르신은 한강진역/이태원역에서 택시(약 5분, '소월로 323') 추천"
+      "altRouteTitle": "회기역 도보",
+      "altRouteDetail": "1호선·경의중앙 회기역 2번 출구 → 후문/쪽문 경유 도보 약 15분",
+      "tip": "구두·어르신은 청량리역/회기역에서 택시(약 5분, '시립대 자작마루·법학관 앞') 추천"
     },
-    "meal": "예식 후 정원 연회장 뷔페 (접수대에서 식권 안내)"
+    "meal": "예식 후 연회 공간에서 뷔페 식사 준비 (접수대에서 식권 안내)"
   },
 
   "content": {
     "title": "이태욱 ♥ 차승준 결혼합니다",
     "greetingTitle": "봄날의 정원으로 초대합니다",
-    "greeting": "서로의 계절이 되어주며 쌓아온 시간들,\n이제 같은 방향을 바라보며\n함께 걸어가려 합니다.\n\n따스한 봄바람이 불어오는 3월의 오후,\n남산의 푸른 정원에서\n귀한 걸음으로 축복해 주시면\n오래도록 감사한 마음으로 간직하겠습니다.",
+    "greeting": "서로의 계절이 되어주며 쌓아온 시간들,\n이제 같은 방향을 바라보며\n함께 걸어가려 합니다.\n\n따스한 봄빛이 가득한 4월의 오후,\n서울시립대 자작마루에서\n귀한 걸음으로 축복해 주시면\n오래도록 감사한 마음으로 간직하겠습니다.",
     "heroCaption": "SPRING GARDEN WEDDING",
     "instagramHandle": "taewook.liah",
-    "instagramBio": "2027. 03. 13 SAT 3PM · 남산한남웨딩가든 🌿",
+    "instagramBio": "2027. 04. 24 SAT 3PM · 서울시립대 자작마루 🌿",
     "storyHighlights": [
       {
         "id": "story-invite",
         "label": "초대장",
         "emoji": "💌",
         "title": "이태욱 ♥ 차승준 결혼합니다",
-        "caption": "2027년 3월 13일 토요일 오후 3시, 남산한남웨딩가든에서 두 사람의 새로운 시작을 함께 축하해 주세요.",
+        "caption": "2027년 4월 24일 토요일 오후 3시, 서울시립대 자작마루에서 두 사람의 새로운 시작을 함께 축하해 주세요.",
         "targetSection": "#invitation"
       },
       {
         "id": "story-dday",
         "label": "예식일정",
         "emoji": "📅",
-        "title": "2027. 03. 13 SAT 3PM",
+        "title": "2027. 04. 24 SAT 3PM",
         "caption": "캘린더에 일정을 저장해 두시면 예식 하루 전과 2시간 전에 알림을 받아보실 수 있어요.",
         "targetSection": "#calendar"
       },
@@ -120,15 +120,15 @@
         "label": "사진첩",
         "emoji": "📸",
         "title": "우리의 봄날 스냅",
-        "caption": "남산의 햇살 아래 담은 신랑 이태욱과 신부 차승준의 웨딩 스냅 9컷을 사진첩에서 만나보세요.",
+        "caption": "따스한 봄 햇살 아래 담은 신랑 이태욱과 신부 차승준의 웨딩 스냅 9컷을 사진첩에서 만나보세요.",
         "targetSection": "#gallery"
       },
       {
         "id": "story-map",
         "label": "오시는길",
         "emoji": "🗺️",
-        "title": "남산한남웨딩가든 길안내",
-        "caption": "6호선 한강진역 2번 출구 → 405번 버스 '하얏트호텔' 하차 후 도보 3분! 단계별 도보 가이드를 확인하세요.",
+        "title": "서울시립대 자작마루 길안내",
+        "caption": "청량리역 4·5번 출구 버스 환승 → '서울시립대학교앞' 하차 → 법학관 맞은편 자작마루! 단계별 가이드를 확인하세요.",
         "targetSection": "#location"
       },
       {
@@ -147,13 +147,13 @@
   "media": {
     "hero": {
       "src": "/images/hero.webp",
-      "alt": "신랑 이태욱, 신부 차승준 남산 정원 메인 웨딩 사진",
+      "alt": "신랑 이태욱, 신부 차승준 봄날 정원 메인 웨딩 사진",
       "focalPoint": "center 35%"
     },
     "og": {
       "image": "/images/og.jpg",
       "title": "이태욱 ♥ 차승준 결혼합니다",
-      "description": "2027년 3월 13일 토요일 오후 3시 · 남산한남웨딩가든"
+      "description": "2027년 4월 24일 토요일 오후 3시 · 서울시립대 자작마루"
     },
     "bgm": { "enabled": false, "src": null, "title": null }
   },
@@ -162,8 +162,8 @@
     "enabled": true,
     "notice": "참석이 어려우신 분들을 위해 기재하였습니다.\n너그러운 마음으로 양해 부탁드립니다. (현재 예시 계좌번호입니다)",
     "groomSide": [
-      { "role": "아버지", "name": "이ㅁㅁ", "bank": "국민은행", "number": "000-00-0000-001 (예시)", "kakaopayUrl": null },
-      { "role": "어머니", "name": "ㅁㅁㅁ", "bank": "신한은행", "number": "110-000-000002 (예시)", "kakaopayUrl": null },
+      { "role": "아버지", "name": "이윤섭", "bank": "국민은행", "number": "000-00-0000-001 (예시)", "kakaopayUrl": null },
+      { "role": "어머니", "name": "강점옥", "bank": "신한은행", "number": "110-000-000002 (예시)", "kakaopayUrl": null },
       { "role": "신랑", "name": "이태욱", "bank": "카카오뱅크", "number": "3333-00-0000003 (예시)", "kakaopayUrl": null }
     ],
     "brideSide": [
@@ -178,7 +178,7 @@
     "dday": { "enabled": true },
     "gallery": { "enabled": true, "columns": 3, "lightbox": true },
     "location": { "enabled": true, "mapProvider": "naver" },
-    "rsvp": { "enabled": true, "deadline": "2027-02-27", "askMeal": true, "askHeadcount": true },
+    "rsvp": { "enabled": true, "deadline": "2027-04-10", "askMeal": true, "askHeadcount": true },
     "guestbook": { "enabled": true, "pageSize": 10, "showList": true, "requirePassword": true, "maxLength": 300 },
     "share": { "enabled": true, "kakao": true, "copyLink": true, "instagram": true },
     "bgmToggle": { "enabled": false }

@@ -4,13 +4,13 @@ PRODID:-//wedding//invitation//KR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:wedding-20270313T060000Z@invitation
-DTSTAMP:20261210T062845Z
-DTSTART:20270313T060000Z
-DTEND:20270313T070000Z
+UID:wedding-20270424T060000Z@invitation
+DTSTAMP:20261214T000719Z
+DTSTART:20270424T060000Z
+DTEND:20270424T070000Z
 SUMMARY:이태욱 ♥ 차승준 결혼합니다
-LOCATION:남산한남웨딩가든 야외 정원 웨딩홀 서울특별시 용산구 소월로 323 (이태원동)
-DESCRIPTION:이태욱 ♥ 차승준 결혼합니다\n남산한남웨딩가든 야외 정원 웨딩홀 서울특별시 용산구 소월로 323 (이태원동)\nhttps://liahcha.github.io/invitation/
+LOCATION:서울시립대 자작마루 캠퍼스 내 붉은 벽돌 예식홀 서울특별시 동대문구 서울시립대로 163 (전농동)
+DESCRIPTION:이태욱 ♥ 차승준 결혼합니다\n서울시립대 자작마루 캠퍼스 내 붉은 벽돌 예식홀 서울특별시 동대문구 서울시립대로 163 (전농동)\nhttps://liahcha.github.io/invitation/
 URL:https://liahcha.github.io/invitation/
 BEGIN:VALARM
 TRIGGER:-P1D
