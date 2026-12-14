@@ -37,10 +37,10 @@ export interface AdminDashboardProps {
 }
 
 export function AdminDashboard({
-  ceremonyIso = '2027-03-13T15:00:00+09:00',
-  durationMinutes = 120,
+  ceremonyIso = '2027-04-24T15:00:00+09:00',
+  durationMinutes = 60,
   coupleTitle = '이태욱 ♥ 차승준 결혼합니다',
-  venueName = '남산한남웨딩가든',
+  venueName = '서울시립대 자작마루',
   allowMock = false,
   defaultUseMock = false,
 }: AdminDashboardProps) {

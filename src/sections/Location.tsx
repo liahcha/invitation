@@ -54,7 +54,7 @@ export function Location({ data, visibility }: LocationProps) {
     hasCoord || hasValue(venue.mapUrls?.naver) || hasValue(venue.mapUrls?.google)
       ? mapLinks(
           venueName,
-          { lat: venue.coord.lat ?? 37.5418, lng: venue.coord.lng ?? 126.9978 },
+          { lat: venue.coord.lat ?? 37.583866, lng: venue.coord.lng ?? 127.058777 },
           venue.placeId,
           venue.mapUrls,
         )
@@ -203,7 +203,7 @@ export function Location({ data, visibility }: LocationProps) {
             >
               <img
                 src={walkingImageSrc}
-                alt={`${venueName} 한강진역 405번 버스 및 도보 이동 일러스트 안내도`}
+                alt={`${venueName} 대중교통 및 도보 이동 일러스트 안내도`}
                 width={1080}
                 height={608}
                 loading="lazy"

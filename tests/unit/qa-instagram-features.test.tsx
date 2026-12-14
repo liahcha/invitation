@@ -54,13 +54,13 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
 
     const links = mapLinks(
-      '남산한남웨딩가든',
-      { lat: 37.5418, lng: 126.9978 },
+      '서울시립대 자작마루',
+      { lat: 37.583866, lng: 127.058777 },
       undefined,
       SAMPLE_FULL_WEDDING.ceremony.venue.mapUrls,
     );
-    expect(links.naver.web).toBe('https://naver.me/FAPXf05C');
-    expect(links.google.web).toBe('https://maps.app.goo.gl/fQcJa73JU5hEMrZj9');
+    expect(links.naver.web).toContain('https://map.naver.com/p/search/');
+    expect(links.google.web).toContain('https://www.google.com/maps/search/?api=1&query=');
     expect(links.tmap.web).toBe('https://www.tmap.co.kr/');
     expect(links.kakao.web).toContain('https://map.kakao.com/link/map/');
 
@@ -74,9 +74,9 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
     // 예식장 전화번호 미노출 확인
     expect(screen.queryByRole('link', { name: /예식장 전화/ })).not.toBeInTheDocument();
 
-    // 기본 선택 네이버지도 -> 클릭 시 https://naver.me/FAPXf05C 열림
+    // 기본 선택 네이버지도 -> 클릭 시 네이버지도 URL 열림
     await user.click(screen.getByRole('button', { name: /지도 보기 \(네이버지도 열기\)/ }));
-    expect(openSpy).toHaveBeenCalledWith('https://naver.me/FAPXf05C', '_blank', 'noopener,noreferrer');
+    expect(openSpy).toHaveBeenCalledWith(links.naver.web, '_blank', 'noopener,noreferrer');
 
     // 사용자가 카카오맵으로 전환
     const prefButtons = screen.getAllByRole('button', { name: '카카오맵' });
@@ -85,7 +85,7 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
 
     // 도보 길안내 단계 표시 확인
     expect(screen.getByTestId('walking-guide')).toBeInTheDocument();
-    expect(screen.getByText('한강진역 2번 출구')).toBeInTheDocument();
+    expect(screen.getByText('청량리역 4·5번 출구')).toBeInTheDocument();
 
     openSpy.mockRestore();
   });
@@ -174,9 +174,12 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
       </ToastProvider>,
     );
 
-    // 구글 캘린더 15:00~16:00 KST (= UTC 06:00~07:00) 확인
+    // 구글 캘린더 2027-04-24 15:00~16:00 KST (= UTC 06:00~07:00) 확인
     const gcalLink = screen.getByRole('link', { name: '구글 캘린더 추가' });
-    expect(gcalLink.getAttribute('href')).toContain('20270313T060000Z%2F20270313T070000Z');
+    expect(gcalLink.getAttribute('href')).toContain('20270424T060000Z%2F20270424T070000Z');
+
+    // 신랑 부모님 성함(이윤섭 · 강점옥) 반영 확인
+    expect(screen.getByText(/이윤섭 · 강점옥/)).toBeInTheDocument();
 
     // 연락하기 모달 확인 (전화 / 문자)
     await user.click(screen.getByRole('button', { name: /연락하기/ }));

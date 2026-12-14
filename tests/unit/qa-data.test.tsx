@@ -25,7 +25,7 @@ describe('QA-DATA: 데이터 구조 및 Graceful Degradation (DATA-01 ~ DATA-15)
 
     // 히어로 플레이스홀더, 기본 일시, 초대문구, 공유하기는 정상 노출
     expect(screen.getByTestId('hero-placeholder')).toBeInTheDocument();
-    expect(screen.getAllByText(/2027년 3월 13일 토요일 오후 3시/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/2027년 4월 24일 토요일 오후 3시/).length).toBeGreaterThan(0);
     expect(screen.getByText('소중한 분들을 초대합니다')).toBeInTheDocument();
 
     // 미정 섹션들은 자동 숨김
@@ -82,7 +82,7 @@ describe('QA-DATA: 데이터 구조 및 Graceful Degradation (DATA-01 ~ DATA-15)
 
     expect(screen.queryByTestId('location-map')).not.toBeInTheDocument();
     expect(screen.queryByTestId('map-deeplinks')).not.toBeInTheDocument();
-    expect(screen.getByText(/서울특별시 용산구 소월로 323/)).toBeInTheDocument();
+    expect(screen.getByText(/서울특별시 동대문구 서울시립대로 163/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '주소 복사' })).toBeInTheDocument();
   });
 

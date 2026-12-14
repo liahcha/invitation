@@ -322,7 +322,7 @@ function exportGuestbookArchiveToDriveInternal(folder, ss) {
     '.head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#686058}.head strong{color:#262320}',
     'table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{padding:10px;border-bottom:1px solid #E8E2DA;text-align:left}</style></head><body><div class="wrap">',
     '<h1>이태욱 ♥ 차승준 · 방명록 &amp; RSVP 보관본</h1>',
-    '<p>2027년 3월 13일 토요일 오후 3시 · 남산한남웨딩가든 · 백업 시각: ' + Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + '</p>',
+    '<p>2027년 4월 24일 토요일 오후 3시 · 서울시립대 자작마루 · 백업 시각: ' + Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + '</p>',
     '<h2>방명록 (' + gbRows.length + '건)</h2>',
     gbHtml || '<p>아직 등록된 방명록이 없습니다.</p>',
     '<h2>RSVP 명단 (' + rsvpRows.length + '건)</h2>',

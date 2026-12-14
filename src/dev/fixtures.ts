@@ -16,17 +16,17 @@ function makeEditorialSvg(label: string, sub: string, bg: string, accent: string
 }
 
 export const SAMPLE_GALLERY: GalleryItem[] = [
-  { id: 's01', src: makeEditorialSvg('SPRING', 'Sample Photo 01', '#EFE8DF', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('01', 'Garden', '#EFE8DF', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 1 - 야외 정원', caption: '남산의 햇살 아래 함께 걸었던 봄날', location: '남산한남웨딩가든', takenAt: '2026. 10', likes: 128, width: 800, height: 800, order: 1 },
-  { id: 's02', src: makeEditorialSvg('PROMISE', 'Sample Photo 02', '#E9E1D6', '#7A6B5C', '1:1'), thumb: makeEditorialSvg('02', 'Portrait', '#E9E1D6', '#7A6B5C', '1:1'), alt: '웨딩 샘플 사진 2 - 인물 클로즈업', caption: '평생의 약속을 담은 반지', location: '한남동', takenAt: '2026. 10', likes: 96, width: 800, height: 800, order: 2 },
-  { id: 's03', src: makeEditorialSvg('TOGETHER', 'Sample Photo 03', '#F3EDE5', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('03', 'Walk', '#F3EDE5', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 3 - 산책', caption: '푸른 숲속 정원에서 만나요', location: '소월로 323', takenAt: '2026. 11', likes: 114, width: 800, height: 800, order: 3 },
-  { id: 's04', src: makeEditorialSvg('MARCH 13', 'Sample Photo 04', '#EAE3D9', '#6B635A', '1:1'), thumb: makeEditorialSvg('04', 'Bouquet', '#EAE3D9', '#6B635A', '1:1'), alt: '웨딩 샘플 사진 4 - 부케', caption: '가장 설레는 순간', location: '스튜디오', takenAt: '2026. 11', likes: 142, width: 800, height: 800, order: 4 },
-  { id: 's05', src: makeEditorialSvg('FOREVER', 'Sample Photo 05', '#F1EAE1', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('05', 'Light', '#F1EAE1', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 5 - 꽃잎', caption: '3월 13일 오후 3시에 만나요', location: '남산한남웨딩가든', takenAt: '2026. 12', likes: 165, width: 800, height: 800, order: 5 },
+  { id: 's01', src: makeEditorialSvg('SPRING', 'Sample Photo 01', '#EFE8DF', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('01', 'Garden', '#EFE8DF', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 1 - 야외 정원', caption: '봄 햇살 아래 함께 걸었던 날', location: '서울시립대 자작마루', takenAt: '2026. 10', likes: 128, width: 800, height: 800, order: 1 },
+  { id: 's02', src: makeEditorialSvg('PROMISE', 'Sample Photo 02', '#E9E1D6', '#7A6B5C', '1:1'), thumb: makeEditorialSvg('02', 'Portrait', '#E9E1D6', '#7A6B5C', '1:1'), alt: '웨딩 샘플 사진 2 - 인물 클로즈업', caption: '평생의 약속을 담은 반지', location: '서울', takenAt: '2026. 10', likes: 96, width: 800, height: 800, order: 2 },
+  { id: 's03', src: makeEditorialSvg('TOGETHER', 'Sample Photo 03', '#F3EDE5', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('03', 'Walk', '#F3EDE5', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 3 - 산책', caption: '푸른 숲속 정원에서 만나요', location: '서울시립대로 163', takenAt: '2026. 11', likes: 114, width: 800, height: 800, order: 3 },
+  { id: 's04', src: makeEditorialSvg('APRIL 24', 'Sample Photo 04', '#EAE3D9', '#6B635A', '1:1'), thumb: makeEditorialSvg('04', 'Bouquet', '#EAE3D9', '#6B635A', '1:1'), alt: '웨딩 샘플 사진 4 - 부케', caption: '가장 설레는 순간', location: '스튜디오', takenAt: '2026. 11', likes: 142, width: 800, height: 800, order: 4 },
+  { id: 's05', src: makeEditorialSvg('FOREVER', 'Sample Photo 05', '#F1EAE1', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('05', 'Light', '#F1EAE1', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 5 - 꽃잎', caption: '4월 24일 오후 3시에 만나요', location: '서울시립대 자작마루', takenAt: '2026. 12', likes: 165, width: 800, height: 800, order: 5 },
 ];
 
 export const SAMPLE_FULL_WEDDING: WeddingData = {
   meta: {
-    version: '1.1',
-    lastUpdated: '2026-12-10',
+    version: '1.2',
+    lastUpdated: '2026-12-14',
     isDraft: false,
   },
   couple: {
@@ -36,8 +36,8 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
       order: '차남',
       phone: '010-4716-9459',
       bio: '따뜻한 커피와 산책을 좋아하는 다정한 신랑',
-      father: { name: '이ㅁㅁ', phone: '010-4716-9459', deceased: false },
-      mother: { name: 'ㅁㅁㅁ', phone: '010-4716-9459', deceased: false },
+      father: { name: '이윤섭', phone: '010-4716-9459', deceased: false },
+      mother: { name: '강점옥', phone: '010-4716-9459', deceased: false },
     },
     bride: {
       name: '차승준',
@@ -50,43 +50,43 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
     },
   },
   ceremony: {
-    datetime: '2027-03-13T15:00:00+09:00',
+    datetime: '2027-04-24T15:00:00+09:00',
     durationMinutes: 60,
     venue: {
-      name: '남산한남웨딩가든',
-      hall: '야외 정원 웨딩홀',
-      address: '서울특별시 용산구 소월로 323 (이태원동)',
-      addressDetail: '그랜드 하얏트 서울 인근 · 남산야외식물원 옆',
+      name: '서울시립대 자작마루',
+      hall: '캠퍼스 내 붉은 벽돌 예식홀',
+      address: '서울특별시 동대문구 서울시립대로 163 (전농동)',
+      addressDetail: '서울시립대학교 캠퍼스 내 법학관 맞은편',
       phone: null,
-      coord: { lat: 37.5418, lng: 126.9978 },
+      coord: { lat: 37.583866, lng: 127.058777 },
       placeId: { naver: null, kakao: null },
       mapUrls: {
-        naver: 'https://naver.me/FAPXf05C',
+        naver: 'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9E%90%EC%9E%91%EB%A7%88%EB%A3%A8',
         kakao: null,
-        google: 'https://maps.app.goo.gl/fQcJa73JU5hEMrZj9',
+        google: 'https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9E%90%EC%9E%91%EB%A7%88%EB%A3%A8',
       },
       mapImage: null,
     },
     transport: {
-      subway: '6호선 한강진역 2번 출구 → 405번 버스 환승 후 하얏트호텔 하차 (도보 3분)',
-      bus: '간선 405번, 402번 (하얏트호텔 정류장 하차)',
-      parking: '인근 남산야외식물원 공영주차장 · 이태원2동 공영주차장 (유료)',
+      subway: '1호선·경의중앙선 청량리역 4·5번 출구 → 버스 환승 후 정문 도보 10분',
+      bus: '간선 121·420·720 / 지선 2230·3216·3220 (서울시립대학교앞 하차)',
+      parking: '교내 부설주차장 여유(970여 대) · 최초 15분 무료',
       shuttle: null,
-      carNavi: '내비게이션에 "남산한남웨딩가든" 또는 "소월로 323" 검색',
+      carNavi: '내비게이션에 "서울시립대학교 자작마루" 또는 "서울시립대로 163" 검색',
     },
     walkingGuide: {
       image: null,
-      summary: '6호선 한강진역 2번 출구에서 405번 버스로 5분 이동 후 도보 3분 거리입니다.',
+      summary: '청량리역 4·5번 출구에서 버스로 정문 이동 후 캠퍼스 안쪽 법학관 맞은편으로 오시면 됩니다.',
       steps: [
-        { step: 1, badge: '6호선', title: '한강진역 2번 출구', detail: '블루스퀘어 앞 버스정류장으로 이동', duration: '1분' },
-        { step: 2, badge: '405번', title: '하얏트호텔 하차', detail: '3정거장 이동 후 하차', duration: '5분' },
-        { step: 3, badge: '도보', title: '남산한남웨딩가든 도착', detail: '우측 소월로 따라 3분 이동', duration: '3분' },
+        { step: 1, badge: '1호선·경의', title: '청량리역 4·5번 출구', detail: '롯데백화점 앞 버스 환승센터 이동', duration: '2분' },
+        { step: 2, badge: '버스 환승', title: "'서울시립대학교앞' 하차", detail: '121·420·720 / 2230·3216·3220번 탑승', duration: '5분' },
+        { step: 3, badge: '캠퍼스 도보', title: '자작마루 (법학관 맞은편)', detail: '정문에서 캠퍼스 안쪽 도보 10분', duration: '10분' },
       ],
-      altRouteTitle: '서울역·시청 방면',
-      altRouteDetail: '402번·405번 버스 탑승 후 하얏트호텔 하차, 육교 건너 도보 3~5분',
-      tip: '구두를 신으신 분은 역에서 택시 이용(약 5분)을 추천드립니다.',
+      altRouteTitle: '회기역 도보',
+      altRouteDetail: '1호선·경의중앙 회기역 2번 출구 → 후문/쪽문 경유 도보 약 15분',
+      tip: '구두·어르신은 청량리역/회기역에서 택시(약 5분) 이용을 추천드립니다.',
     },
-    meal: '예식 후 정원 연회장에서 뷔페 식사가 준비되어 있습니다.',
+    meal: '예식 후 연회 공간에서 뷔페 식사가 준비되어 있습니다.',
   },
   content: {
     title: '이태욱 ♥ 차승준 결혼합니다',
@@ -95,21 +95,21 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
       '서로의 계절이 되어주며 쌓아온 시간들,\n이제 같은 방향을 바라보며\n함께 걸어가려 합니다.\n\n저희 두 사람이 사랑으로 하나 되는 날,\n귀한 걸음 하시어 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.',
     heroCaption: 'SPRING GARDEN WEDDING',
     instagramHandle: 'taewook.liah',
-    instagramBio: '2027. 03. 13 SAT 3PM · 남산한남웨딩가든',
+    instagramBio: '2027. 04. 24 SAT 3PM · 서울시립대 자작마루',
     storyHighlights: [],
     closingMessage: '귀한 걸음으로 축복해 주시는 모든 분들께 진심으로 감사드립니다.',
     noticeFlower: '축하 화환은 정중히 사양합니다.',
   },
   media: {
     hero: {
-      src: makeEditorialSvg('TAEWOOK & SEUNGJUN', '2027. 03. 13 · NAMSAN HANNAM', '#EAE2D7', '#8A7B6C', '4:5'),
+      src: makeEditorialSvg('TAEWOOK & SEUNGJUN', '2027. 04. 24 · UOS JAJAKMARU', '#EAE2D7', '#8A7B6C', '4:5'),
       alt: '신랑 이태욱, 신부 차승준 메인 웨딩 사진',
       focalPoint: 'center 35%',
     },
     og: {
       image: null,
       title: '이태욱 ♥ 차승준 결혼합니다',
-      description: '2027년 3월 13일 토요일 오후 3시 · 남산한남웨딩가든',
+      description: '2027년 4월 24일 토요일 오후 3시 · 서울시립대 자작마루',
     },
     bgm: { enabled: false, src: null, title: null },
   },
@@ -117,8 +117,8 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
     enabled: true,
     notice: '참석이 어려우신 분들을 위해 기재하였습니다.\n너그러운 마음으로 양해 부탁드립니다.',
     groomSide: [
-      { role: '아버지', name: '이ㅁㅁ', bank: '국민은행', number: '000-00-0000-001', kakaopayUrl: null },
-      { role: '어머니', name: 'ㅁㅁㅁ', bank: '신한은행', number: '110-000-000002', kakaopayUrl: null },
+      { role: '아버지', name: '이윤섭', bank: '국민은행', number: '000-00-0000-001', kakaopayUrl: null },
+      { role: '어머니', name: '강점옥', bank: '신한은행', number: '110-000-000002', kakaopayUrl: null },
       { role: '신랑', name: '이태욱', bank: '카카오뱅크', number: '3333-00-0000003', kakaopayUrl: null },
     ],
     brideSide: [
@@ -131,7 +131,7 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
     dday: { enabled: true },
     gallery: { enabled: true, columns: 3, lightbox: true },
     location: { enabled: true, mapProvider: 'naver' },
-    rsvp: { enabled: true, deadline: '2027-02-27', askMeal: true, askHeadcount: true },
+    rsvp: { enabled: true, deadline: '2027-04-10', askMeal: true, askHeadcount: true },
     guestbook: { enabled: true, pageSize: 10, showList: true, requirePassword: true, maxLength: 300 },
     share: { enabled: true, kakao: true, copyLink: true, instagram: true },
     bgmToggle: { enabled: false },
@@ -165,9 +165,9 @@ export const ADDRESS_ONLY_WEDDING: WeddingData = {
     },
     walkingGuide: undefined,
     transport: {
-      subway: '6호선 한강진역 2번 출구 → 405번 버스 환승',
+      subway: '1호선 청량리역 4·5번 출구 → 버스 환승',
       bus: null,
-      parking: '인근 공영주차장 이용',
+      parking: '교내 부설주차장 이용',
       shuttle: null,
       carNavi: null,
     },
@@ -175,7 +175,7 @@ export const ADDRESS_ONLY_WEDDING: WeddingData = {
 };
 
 export const MINIMAL_TBD_WEDDING: WeddingData = {
-  meta: { version: '1.1', lastUpdated: '2026-12-09', isDraft: true },
+  meta: { version: '1.2', lastUpdated: '2026-12-14', isDraft: true },
   couple: {
     groom: {
       name: '__TBD__',
@@ -195,10 +195,10 @@ export const MINIMAL_TBD_WEDDING: WeddingData = {
     },
   },
   ceremony: {
-    datetime: '2027-03-13T15:00:00+09:00',
-    durationMinutes: 120,
+    datetime: '2027-04-24T15:00:00+09:00',
+    durationMinutes: 60,
     venue: {
-      name: '남산한남웨딩가든',
+      name: '서울시립대 자작마루',
       hall: null,
       address: null,
       addressDetail: null,

@@ -220,8 +220,12 @@ export function Hero({ data, hasGallery = false }: HeroProps) {
 
           <div className={styles.tags}>
             <span>#{groomName}{brideName}</span>
-            <span>#20270313</span>
-            {venueName && <span>#{venueName}</span>}
+            <span>
+              #{ceremony.year}
+              {String(ceremony.month).padStart(2, '0')}
+              {String(ceremony.day).padStart(2, '0')}
+            </span>
+            {venueName && <span>#{venueName.replace(/\s+/g, '')}</span>}
           </div>
         </div>
       </article>

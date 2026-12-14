@@ -77,7 +77,7 @@ function seedDb(): MockDb {
         id: 'gb_seed_02',
         createdAt: '2027-02-21 15:05',
         name: '지은',
-        message: '두 분 정말 잘 어울려요. 3월 13일 꼭 참석해서 축하해드릴게요!',
+        message: '두 분 정말 잘 어울려요. 4월 24일 꼭 참석해서 축하해드릴게요!',
         pwHash: simpleHash('1234'),
         ipHash: simpleHash('seed-2'),
         status: 'visible',
