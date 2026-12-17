@@ -25,7 +25,7 @@ describe('QA-DATA: 데이터 구조 및 Graceful Degradation (DATA-01 ~ DATA-15)
 
     // 히어로 플레이스홀더, 기본 일시, 초대문구, 공유하기는 정상 노출
     expect(screen.getByTestId('hero-placeholder')).toBeInTheDocument();
-    expect(screen.getAllByText(/2027년 4월 24일 토요일 오후 3시/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/2027년 4월 25일 일요일 오전 11시 30분/).length).toBeGreaterThan(0);
     expect(screen.getByText('소중한 분들을 초대합니다')).toBeInTheDocument();
 
     // 미정 섹션들은 자동 숨김

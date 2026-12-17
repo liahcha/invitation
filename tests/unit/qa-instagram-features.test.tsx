@@ -174,9 +174,9 @@ describe('인스타그램 사진첩, 선택형 지도, 도보 길안내 및 Driv
       </ToastProvider>,
     );
 
-    // 구글 캘린더 2027-04-24 15:00~16:00 KST (= UTC 06:00~07:00) 확인
+    // 구글 캘린더 2027-04-25 11:30~12:30 KST (= UTC 02:30~03:30) 확인
     const gcalLink = screen.getByRole('link', { name: '구글 캘린더 추가' });
-    expect(gcalLink.getAttribute('href')).toContain('20270424T060000Z%2F20270424T070000Z');
+    expect(gcalLink.getAttribute('href')).toContain('20270425T023000Z%2F20270425T033000Z');
 
     // 신랑 부모님 성함(이윤섭 · 강점옥) 반영 확인
     expect(screen.getByText(/이윤섭 · 강점옥/)).toBeInTheDocument();

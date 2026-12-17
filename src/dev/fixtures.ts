@@ -19,8 +19,8 @@ export const SAMPLE_GALLERY: GalleryItem[] = [
   { id: 's01', src: makeEditorialSvg('SPRING', 'Sample Photo 01', '#EFE8DF', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('01', 'Garden', '#EFE8DF', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 1 - 야외 정원', caption: '봄 햇살 아래 함께 걸었던 날', location: '서울시립대 자작마루', takenAt: '2026. 10', likes: 128, width: 800, height: 800, order: 1 },
   { id: 's02', src: makeEditorialSvg('PROMISE', 'Sample Photo 02', '#E9E1D6', '#7A6B5C', '1:1'), thumb: makeEditorialSvg('02', 'Portrait', '#E9E1D6', '#7A6B5C', '1:1'), alt: '웨딩 샘플 사진 2 - 인물 클로즈업', caption: '평생의 약속을 담은 반지', location: '서울', takenAt: '2026. 10', likes: 96, width: 800, height: 800, order: 2 },
   { id: 's03', src: makeEditorialSvg('TOGETHER', 'Sample Photo 03', '#F3EDE5', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('03', 'Walk', '#F3EDE5', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 3 - 산책', caption: '푸른 숲속 정원에서 만나요', location: '서울시립대로 163', takenAt: '2026. 11', likes: 114, width: 800, height: 800, order: 3 },
-  { id: 's04', src: makeEditorialSvg('APRIL 24', 'Sample Photo 04', '#EAE3D9', '#6B635A', '1:1'), thumb: makeEditorialSvg('04', 'Bouquet', '#EAE3D9', '#6B635A', '1:1'), alt: '웨딩 샘플 사진 4 - 부케', caption: '가장 설레는 순간', location: '스튜디오', takenAt: '2026. 11', likes: 142, width: 800, height: 800, order: 4 },
-  { id: 's05', src: makeEditorialSvg('FOREVER', 'Sample Photo 05', '#F1EAE1', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('05', 'Light', '#F1EAE1', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 5 - 꽃잎', caption: '4월 24일 오후 3시에 만나요', location: '서울시립대 자작마루', takenAt: '2026. 12', likes: 165, width: 800, height: 800, order: 5 },
+  { id: 's04', src: makeEditorialSvg('APRIL 25', 'Sample Photo 04', '#EAE3D9', '#6B635A', '1:1'), thumb: makeEditorialSvg('04', 'Bouquet', '#EAE3D9', '#6B635A', '1:1'), alt: '웨딩 샘플 사진 4 - 부케', caption: '가장 설레는 순간', location: '스튜디오', takenAt: '2026. 11', likes: 142, width: 800, height: 800, order: 4 },
+  { id: 's05', src: makeEditorialSvg('FOREVER', 'Sample Photo 05', '#F1EAE1', '#8A7B6C', '1:1'), thumb: makeEditorialSvg('05', 'Light', '#F1EAE1', '#8A7B6C', '1:1'), alt: '웨딩 샘플 사진 5 - 꽃잎', caption: '4월 25일 오전 11시 30분에 만나요', location: '서울시립대 자작마루', takenAt: '2026. 12', likes: 165, width: 800, height: 800, order: 5 },
 ];
 
 export const SAMPLE_FULL_WEDDING: WeddingData = {
@@ -50,7 +50,7 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
     },
   },
   ceremony: {
-    datetime: '2027-04-24T15:00:00+09:00',
+    datetime: '2027-04-25T11:30:00+09:00',
     durationMinutes: 60,
     venue: {
       name: '서울시립대 자작마루',
@@ -95,21 +95,21 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
       '서로의 계절이 되어주며 쌓아온 시간들,\n이제 같은 방향을 바라보며\n함께 걸어가려 합니다.\n\n저희 두 사람이 사랑으로 하나 되는 날,\n귀한 걸음 하시어 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.',
     heroCaption: 'SPRING GARDEN WEDDING',
     instagramHandle: 'taewook.liah',
-    instagramBio: '2027. 04. 24 SAT 3PM · 서울시립대 자작마루',
+    instagramBio: '2027. 04. 25 SUN 11:30AM · 서울시립대 자작마루',
     storyHighlights: [],
     closingMessage: '귀한 걸음으로 축복해 주시는 모든 분들께 진심으로 감사드립니다.',
     noticeFlower: '축하 화환은 정중히 사양합니다.',
   },
   media: {
     hero: {
-      src: makeEditorialSvg('TAEWOOK & SEUNGJUN', '2027. 04. 24 · UOS JAJAKMARU', '#EAE2D7', '#8A7B6C', '4:5'),
+      src: makeEditorialSvg('TAEWOOK & SEUNGJUN', '2027. 04. 25 · UOS JAJAKMARU', '#EAE2D7', '#8A7B6C', '4:5'),
       alt: '신랑 이태욱, 신부 차승준 메인 웨딩 사진',
       focalPoint: 'center 35%',
     },
     og: {
       image: null,
       title: '이태욱 ♥ 차승준 결혼합니다',
-      description: '2027년 4월 24일 토요일 오후 3시 · 서울시립대 자작마루',
+      description: '2027년 4월 25일 일요일 오전 11시 30분 · 서울시립대 자작마루',
     },
     bgm: { enabled: false, src: null, title: null },
   },
@@ -131,7 +131,7 @@ export const SAMPLE_FULL_WEDDING: WeddingData = {
     dday: { enabled: true },
     gallery: { enabled: true, columns: 3, lightbox: true },
     location: { enabled: true, mapProvider: 'naver' },
-    rsvp: { enabled: true, deadline: '2027-04-10', askMeal: true, askHeadcount: true },
+    rsvp: { enabled: true, deadline: '2027-04-11', askMeal: true, askHeadcount: true },
     guestbook: { enabled: true, pageSize: 10, showList: true, requirePassword: true, maxLength: 300 },
     share: { enabled: true, kakao: true, copyLink: true, instagram: true },
     bgmToggle: { enabled: false },
@@ -195,7 +195,7 @@ export const MINIMAL_TBD_WEDDING: WeddingData = {
     },
   },
   ceremony: {
-    datetime: '2027-04-24T15:00:00+09:00',
+    datetime: '2027-04-25T11:30:00+09:00',
     durationMinutes: 60,
     venue: {
       name: '서울시립대 자작마루',
