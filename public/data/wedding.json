@@ -162,13 +162,13 @@
     "enabled": true,
     "notice": "참석이 어려우신 분들을 위해 기재하였습니다.\n너그러운 마음으로 양해 부탁드립니다.",
     "groomSide": [
-      { "role": "아버지", "name": "이윤섭", "bank": null, "number": null, "kakaopayUrl": null },
-      { "role": "어머니", "name": "강점옥", "bank": null, "number": null, "kakaopayUrl": null },
-      { "role": "신랑", "name": "이태욱", "bank": null, "number": null, "kakaopayUrl": null }
+      { "role": "아버지", "name": "이윤섭", "bank": "ㅇㅇ은행", "number": "ㅇㅇㅇ-ㅇㅇㅇ-ㅇㅇㅇㅇㅇㅇ", "kakaopayUrl": null },
+      { "role": "어머니", "name": "강점옥", "bank": "ㅇㅇ은행", "number": "ㅇㅇㅇ-ㅇㅇㅇ-ㅇㅇㅇㅇㅇㅇ", "kakaopayUrl": null },
+      { "role": "신랑", "name": "이태욱", "bank": "ㅇㅇ은행", "number": "ㅇㅇㅇ-ㅇㅇㅇ-ㅇㅇㅇㅇㅇㅇ", "kakaopayUrl": null }
     ],
     "brideSide": [
-      { "role": "아버지", "name": "차한복", "bank": null, "number": null, "kakaopayUrl": null },
-      { "role": "어머니", "name": "강영숙", "bank": null, "number": null, "kakaopayUrl": null },
+      { "role": "아버지", "name": "차한복", "bank": "ㅇㅇ은행", "number": "ㅇㅇㅇ-ㅇㅇㅇ-ㅇㅇㅇㅇㅇㅇ", "kakaopayUrl": null },
+      { "role": "어머니", "name": "강영숙", "bank": "ㅇㅇ은행", "number": "ㅇㅇㅇ-ㅇㅇㅇ-ㅇㅇㅇㅇㅇㅇ", "kakaopayUrl": null },
       { "role": "신부", "name": "차승준", "bank": "우리은행", "number": "255-073251-02-001", "kakaopayUrl": null }
     ]
   },
