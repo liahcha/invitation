@@ -11,7 +11,7 @@
       "nameEn": "TAEWOOK LEE",
       "order": "차남",
       "phone": "010-4716-9459",
-      "bio": "따뜻한 커피와 산책을 좋아하는 다정한 신랑",
+      "bio": "계절의 순간을 사진으로 담는 다정한 신랑",
       "father": { "name": "이윤섭", "phone": "010-4716-9459", "deceased": false },
       "mother": { "name": "강점옥", "phone": "010-4716-9459", "deceased": false }
     },
@@ -20,7 +20,7 @@
       "nameEn": "SEUNGJUN CHA",
       "order": "차녀",
       "phone": "010-4716-0800",
-      "bio": "계절의 순간을 사진으로 담는 밝은 신부",
+      "bio": "따뜻한 커피와 산책을 좋아하는 밝은 신부",
       "father": { "name": "차한복", "phone": "010-4716-0800", "deceased": false },
       "mother": { "name": "강영숙", "phone": "010-4716-0800", "deceased": false }
     }
@@ -47,7 +47,7 @@
     "transport": {
       "subway": "1호선·경의중앙·수인분당선 청량리역 4·5번 출구 → 버스 환승 후 정문 도보 10분 / 회기역 2번 출구 → 후문 도보 15분",
       "bus": "간선 121·420·720 / 지선 2230·3216·3220 '서울시립대학교앞' 정류장 하차",
-      "parking": "교내 부설주차장 여유(970여 대) · 최초 15분 무료 / 행사 방문 할인권 적용",
+      "parking": "교내 주차장 여유(970여 대) · 접수대에서 VIP 주차권 수령",
       "shuttle": null,
       "carNavi": "'서울시립대학교 자작마루' 또는 '서울시립대로 163' 검색"
     },
@@ -84,11 +84,11 @@
           "duration": "도착"
         }
       ],
-      "altRouteTitle": "회기역 도보",
-      "altRouteDetail": "1호선·경의중앙 회기역 2번 출구 → 후문/쪽문 경유 도보 약 15분",
-      "tip": "구두·어르신은 청량리역/회기역에서 택시(약 5분, '시립대 자작마루·법학관 앞') 추천"
+      "altRouteTitle": "청량리역/회기역 도보",
+      "altRouteDetail": "청량리역 3번 출구(정문) · 회기역 2번 출구(후문) 도보 약 15분",
+      "tip": null
     },
-    "meal": "예식 후 연회 공간에서 뷔페 식사 준비 (접수대에서 식권 안내)"
+    "meal": "예식 후 뷔페 (접수대 식권)"
   },
 
   "content": {
@@ -160,16 +160,16 @@
 
   "accounts": {
     "enabled": true,
-    "notice": "참석이 어려우신 분들을 위해 기재하였습니다.\n너그러운 마음으로 양해 부탁드립니다. (현재 예시 계좌번호입니다)",
+    "notice": "참석이 어려우신 분들을 위해 기재하였습니다.\n너그러운 마음으로 양해 부탁드립니다.",
     "groomSide": [
-      { "role": "아버지", "name": "이윤섭", "bank": "국민은행", "number": "000-00-0000-001 (예시)", "kakaopayUrl": null },
-      { "role": "어머니", "name": "강점옥", "bank": "신한은행", "number": "110-000-000002 (예시)", "kakaopayUrl": null },
-      { "role": "신랑", "name": "이태욱", "bank": "카카오뱅크", "number": "3333-00-0000003 (예시)", "kakaopayUrl": null }
+      { "role": "아버지", "name": "이윤섭", "bank": null, "number": null, "kakaopayUrl": null },
+      { "role": "어머니", "name": "강점옥", "bank": null, "number": null, "kakaopayUrl": null },
+      { "role": "신랑", "name": "이태욱", "bank": null, "number": null, "kakaopayUrl": null }
     ],
     "brideSide": [
-      { "role": "아버지", "name": "차한복", "bank": "우리은행", "number": "1002-000-000001 (예시)", "kakaopayUrl": null },
-      { "role": "어머니", "name": "강영숙", "bank": "하나은행", "number": "200-000000-00002 (예시)", "kakaopayUrl": null },
-      { "role": "신부", "name": "차승준", "bank": "토스뱅크", "number": "1000-0000-0003 (예시)", "kakaopayUrl": null }
+      { "role": "아버지", "name": "차한복", "bank": null, "number": null, "kakaopayUrl": null },
+      { "role": "어머니", "name": "강영숙", "bank": null, "number": null, "kakaopayUrl": null },
+      { "role": "신부", "name": "차승준", "bank": "우리은행", "number": "255-073251-02-001", "kakaopayUrl": null }
     ]
   },
 
